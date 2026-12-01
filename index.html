@@ -912,6 +912,113 @@
       line-height: 1.8;
     }
 
+    .science-more {
+      margin-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.14);
+      padding-top: 13px;
+    }
+
+    .science-more summary {
+      color: #8fb0ff;
+      cursor: pointer;
+      font-size: 12px;
+      letter-spacing: .4px;
+      list-style-position: inside;
+    }
+
+    .science-more p {
+      margin-top: 13px;
+      padding: 13px 15px;
+      border-left: 2px solid #246bfd;
+      background: rgba(36,107,253,.07);
+      color: #c5c5c5;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .mechanism-item {
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      background: rgba(255,255,255,.015);
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    .mechanism-item:hover,
+    .mechanism-item.is-active {
+      border-color: #246bfd;
+      background: rgba(36,107,253,.12);
+    }
+
+    .mechanism-item:focus-visible,
+    .quiz-option:focus-visible,
+    .science-more summary:focus-visible {
+      outline: 2px solid #8fb0ff;
+      outline-offset: 3px;
+    }
+
+    .mechanism-detail {
+      margin-top: 12px;
+      padding: 20px 22px;
+      background: rgba(36,107,253,.08);
+      border: 1px solid rgba(36,107,253,.28);
+    }
+
+    .mechanism-detail strong { color: #f4f4f4; }
+    .mechanism-detail p {
+      margin-top: 8px;
+      color: #bcbcbc;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .science-quiz {
+      margin-top: 72px;
+      padding: 34px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.025);
+    }
+
+    .quiz-kicker {
+      color: #8fb0ff;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .science-quiz h3 {
+      max-width: 760px;
+      color: #f4f4f4;
+      font-size: clamp(23px, 3vw, 32px);
+      line-height: 1.2;
+      margin-bottom: 22px;
+    }
+
+    .quiz-options { display: grid; gap: 9px; }
+
+    .quiz-option {
+      padding: 15px 17px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.025);
+      color: #ddd;
+      text-align: left;
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.6;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover { border-color: #8fb0ff; }
+    .quiz-option.is-correct { border-color: #62bd8a; background: rgba(98,189,138,.10); }
+    .quiz-option.is-incorrect { border-color: #E63946; background: rgba(230,57,70,.09); }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
     @media (max-width: 760px) {
       .science-section { padding: 0 6% 85px; }
       .science-hero {
@@ -1154,6 +1261,10 @@
               Some bacteria may also already carry resistance genes acquired from other bacteria.
               Mutations do not happen because bacteria consciously try to escape a medicine.
             </p>
+            <details class="science-more">
+              <summary>Explore the biology</summary>
+              <p>A mutation is a change in genetic material. If it changes a drug target, a cell's membrane or another relevant feature, it may reduce the effect of a particular antibiotic. Whether it helps depends on the drug and the environment.</p>
+            </details>
             <a href="https://www.reactgroup.org/toolbox/understand/antibiotic-resistance/mutation-and-selection/" target="_blank" rel="noopener noreferrer">Explore mutations and selection ↗</a>
           </article>
 
@@ -1166,6 +1277,10 @@
               Across generations, resistant bacteria can make up a larger share of the population.
               The medicine selects for resistance; it does not deliberately teach bacteria to resist.
             </p>
+            <details class="science-more">
+              <summary>Explore the biology</summary>
+              <p>Antibiotic exposure changes the competitive conditions in a bacterial population. Susceptible bacteria are reduced, while bacteria with resistance traits may remain and reproduce. Using antibiotics only when needed helps reduce unnecessary selection pressure.</p>
+            </details>
             <a href="https://www.cdc.gov/antimicrobial-resistance/about/index.html" target="_blank" rel="noopener noreferrer">How antimicrobial use drives selection ↗</a>
           </article>
 
@@ -1178,6 +1293,10 @@
               conjugation, transformation or transduction, and can spread resistance genes between
               bacteria, including in some cases across species.
             </p>
+            <details class="science-more">
+              <summary>Explore the biology</summary>
+              <p>In conjugation, DNA can pass directly between bacterial cells, often through a connecting structure. In transformation, bacteria take up DNA from their surroundings. In transduction, viruses that infect bacteria can carry DNA from one bacterium to another.</p>
+            </details>
             <a href="https://www.cdc.gov/antimicrobial-resistance/media/pdfs/how-ar-moves-508.pdf" target="_blank" rel="noopener noreferrer">See how resistance moves between bacteria ↗</a>
           </article>
 
@@ -1190,6 +1309,10 @@
               genes can also move between bacteria. This is one reason antimicrobial resistance
               is a shared public-health challenge rather than an isolated problem.
             </p>
+            <details class="science-more">
+              <summary>Explore the biology</summary>
+              <p>Spread can happen when resistant bacteria pass between people, contaminate surfaces or move through food, water and animal systems. Infection prevention, sanitation, surveillance and responsible antimicrobial use all help limit transmission and impact.</p>
+            </details>
             <a href="https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance" target="_blank" rel="noopener noreferrer">WHO: antimicrobial resistance ↗</a>
           </article>
         </div>
@@ -1200,14 +1323,29 @@
             Having a resistance trait is one part of the story. The trait can protect bacteria
             in different ways, depending on the antibiotic and the organism.
           </p>
-          <div class="mechanism-list">
-            <div class="mechanism-item"><strong>Drug inactivation</strong>Enzymes break down or modify the antibiotic.</div>
-            <div class="mechanism-item"><strong>Target alteration</strong>The drug's usual target changes, reducing the drug's ability to bind.</div>
-            <div class="mechanism-item"><strong>Reduced entry</strong>Changes in the cell envelope limit how much drug gets inside.</div>
-            <div class="mechanism-item"><strong>Drug efflux</strong>Pumps move the antibiotic back out of the cell.</div>
+          <div class="mechanism-list" role="group" aria-label="Select a bacterial resistance mechanism">
+            <button class="mechanism-item is-active" type="button" aria-pressed="true" data-mechanism="inactivation"><strong>01 / Drug inactivation</strong>Enzymes break down or modify the antibiotic.</button>
+            <button class="mechanism-item" type="button" aria-pressed="false" data-mechanism="target"><strong>02 / Target alteration</strong>The drug's usual target changes, reducing the drug's ability to bind.</button>
+            <button class="mechanism-item" type="button" aria-pressed="false" data-mechanism="entry"><strong>03 / Reduced entry</strong>Changes in the cell envelope limit how much drug gets inside.</button>
+            <button class="mechanism-item" type="button" aria-pressed="false" data-mechanism="efflux"><strong>04 / Drug efflux</strong>Pumps move the antibiotic back out of the cell.</button>
+          </div>
+          <div class="mechanism-detail" id="mechanism-detail" aria-live="polite">
+            <strong>Drug inactivation</strong>
+            <p>Some bacteria produce enzymes that chemically break down or modify an antibiotic. For example, beta-lactamases can inactivate many beta-lactam antibiotics by breaking a key chemical bond.</p>
           </div>
           <a href="https://www.nature.com/articles/s41579-022-00820-y" target="_blank" rel="noopener noreferrer">Peer-reviewed review: molecular mechanisms of antibiotic resistance ↗</a>
         </div>
+
+        <section class="science-quiz" aria-labelledby="science-quiz-title">
+          <div class="quiz-kicker">CHECK YOUR UNDERSTANDING</div>
+          <h3 id="science-quiz-title">What does an antibiotic actually do to a bacterial population?</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-option" data-correct="false">A. It teaches bacteria how to become resistant.</button>
+            <button type="button" class="quiz-option" data-correct="true">B. It selects for bacteria that already have resistance traits.</button>
+            <button type="button" class="quiz-option" data-correct="false">C. It makes every bacterium mutate in the same way.</button>
+          </div>
+          <p class="quiz-feedback" id="science-quiz-feedback" aria-live="polite">Choose an answer to check your understanding.</p>
+        </section>
 
         <div class="science-takeaway">
           <div class="takeaway-label">The key idea</div>
@@ -1316,6 +1454,69 @@
           }
         }
       }
+
+      // Expandable explanations and interactive resistance-mechanism selector.
+      document.querySelectorAll(".science-more").forEach(detail => {
+        detail.addEventListener("toggle", () => {
+          if (detail.open) {
+            document.querySelectorAll(".science-more").forEach(other => {
+              if (other !== detail) other.open = false;
+            });
+          }
+        });
+      });
+
+      const mechanismExplanations = {
+        inactivation: {
+          title: "Drug inactivation",
+          text: "Some bacteria produce enzymes that chemically break down or modify an antibiotic. For example, beta-lactamases can inactivate many beta-lactam antibiotics by breaking a key chemical bond."
+        },
+        target: {
+          title: "Target alteration",
+          text: "An antibiotic works by binding to a particular bacterial structure or molecule. Genetic changes can alter that target, making it harder for the drug to bind effectively."
+        },
+        entry: {
+          title: "Reduced entry",
+          text: "Some bacteria change the channels or other features in their cell envelope. Less antibiotic enters the cell, so the drug may not reach an effective concentration at its target."
+        },
+        efflux: {
+          title: "Drug efflux",
+          text: "Efflux pumps are proteins that move substances out of bacterial cells. Some pumps can export antibiotics, lowering the amount of drug that remains inside the cell."
+        }
+      };
+
+      const mechanismDetail = document.querySelector("#mechanism-detail");
+      document.querySelectorAll("[data-mechanism]").forEach(button => {
+        button.addEventListener("click", () => {
+          const item = mechanismExplanations[button.dataset.mechanism];
+          if (!item || !mechanismDetail) return;
+          document.querySelectorAll("[data-mechanism]").forEach(other => {
+            const active = other === button;
+            other.classList.toggle("is-active", active);
+            other.setAttribute("aria-pressed", String(active));
+          });
+          mechanismDetail.innerHTML = "<strong></strong><p></p>";
+          mechanismDetail.querySelector("strong").textContent = item.title;
+          mechanismDetail.querySelector("p").textContent = item.text;
+        });
+      });
+
+      // One-question knowledge check with immediate explanatory feedback.
+      const quizFeedback = document.querySelector("#science-quiz-feedback");
+      document.querySelectorAll(".quiz-option").forEach(option => {
+        option.addEventListener("click", () => {
+          document.querySelectorAll(".quiz-option").forEach(other => {
+            other.classList.remove("is-correct", "is-incorrect");
+          });
+          const correct = option.dataset.correct === "true";
+          option.classList.add(correct ? "is-correct" : "is-incorrect");
+          if (quizFeedback) {
+            quizFeedback.textContent = correct
+              ? "Correct. Antibiotics create selection pressure: susceptible bacteria are reduced, while bacteria with resistance traits may survive and reproduce."
+              : "Not quite. Antibiotics do not teach bacteria to resist them or force every cell to mutate. They select for bacteria that already have a relevant resistance trait.";
+          }
+        });
+      });
 
       const chart = document.querySelector(".amr-chart");
       if (!chart) return;
