@@ -1796,8 +1796,11 @@
         }
 
         values.forEach(el => countTo(el, Number(el.dataset.count), Number(el.dataset.delay)));
-        summaryValues.forEach((el, index) => {
-          countTo(el, Number(el.dataset.countup), index === 0 ? 3150 : 4850);
+        // Keep the summary counter in sync: both figures count up as soon
+        // as the chart enters view instead of sitting at their final values
+        // and then unexpectedly dropping to zero several seconds later.
+        summaryValues.forEach(el => {
+          countTo(el, Number(el.dataset.countup), 0);
         });
       }
 
