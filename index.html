@@ -519,18 +519,19 @@
     }
 
     .resistance-section {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: stretch;
-      gap: 0;
+      position: relative;
+      display: block;
       min-height: 88vh;
       padding: 0;
       overflow: hidden;
+      isolation: isolate;
+      background: #101010;
     }
 
     .resistance-video-panel {
-      position: relative;
-      min-height: 680px;
+      position: absolute;
+      inset: 0;
+      z-index: -2;
       overflow: hidden;
       background: #171717;
     }
@@ -548,26 +549,33 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(16,16,16,0.02) 55%, rgba(16,16,16,0.18));
+      background:
+        linear-gradient(90deg, rgba(16,16,16,0.78), rgba(16,16,16,0.48) 58%, rgba(16,16,16,0.32)),
+        linear-gradient(0deg, rgba(16,16,16,0.48), transparent 55%);
       pointer-events: none;
     }
 
     .resistance-content {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      padding: 110px clamp(42px, 7vw, 112px);
-      background: #f4f4f4;
+      width: 100%;
+      min-height: 88vh;
+      padding: 130px 12%;
+      background: transparent;
     }
 
     .resistance-section h2 {
       max-width: 900px;
+      color: #f4f4f4;
     }
 
     .resistance-section p {
       max-width: 690px;
-      color: #555;
+      color: #dedede;
     }
 
     .resistance-statement {
@@ -613,24 +621,24 @@
     }
 
     @media (max-width: 800px) {
-      .resistance-section {
-        grid-template-columns: 1fr;
-        min-height: auto;
-      }
-      .resistance-video-panel {
-        min-height: 48vh;
+      .resistance-section,
+      .resistance-content {
+        min-height: 88vh;
       }
       .resistance-content {
-        padding: 88px 8%;
+        padding: 105px 8%;
+      }
+      .resistance-video-panel::after {
+        background:
+          linear-gradient(90deg, rgba(16,16,16,0.72), rgba(16,16,16,0.48)),
+          linear-gradient(0deg, rgba(16,16,16,0.55), rgba(16,16,16,0.18));
       }
     }
 
     @media (max-width: 600px) {
       .resistance-content {
-        padding: 78px 8% 88px;
-      }
-      .resistance-video-panel {
-        min-height: 42vh;
+        min-height: 88vh;
+        padding: 100px 8% 88px;
       }
       .resistance-letters {
         font-size: clamp(17px, 5.2vw, 30px);
@@ -809,7 +817,7 @@
       </div>
     </section>
 
-    <section class="section light resistance-section" id="connected-world">
+    <section class="section resistance-section" id="connected-world">
       <div class="resistance-video-panel" aria-hidden="true">
         <video class="resistance-video" autoplay muted loop playsinline preload="metadata">
           <source src="13756033-hd_1920_1080_30fps%20(1).mp4" type="video/mp4">
