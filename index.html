@@ -516,6 +516,85 @@
       .chart-tracer, .chart-tracer-halo { display: none; }
     }
 
+    .resistance-section {
+      align-items: flex-start;
+      padding-top: 145px;
+      padding-bottom: 145px;
+    }
+
+    .resistance-section h2 {
+      max-width: 900px;
+    }
+
+    .resistance-section p {
+      max-width: 690px;
+      color: #555;
+    }
+
+    .resistance-statement {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      margin-top: 48px;
+      max-width: 100%;
+    }
+
+    .resistance-line {
+      color: #333;
+      font-size: clamp(13px, 1.5vw, 17px);
+      font-weight: 600;
+      letter-spacing: 3px;
+    }
+
+    .resistance-letters {
+      display: block;
+      max-width: 100%;
+      color: #E63946;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(42px, 8.2vw, 108px);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 0.98;
+      letter-spacing: -2px;
+      overflow-wrap: anywhere;
+    }
+
+    .resistance-letters .letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .38s ease, transform .48s cubic-bezier(.2,.7,.2,1);
+      transition-delay: var(--letter-delay, 0ms);
+    }
+
+    .resistance-letters.is-revealing .letter {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .resistance-section {
+        padding-top: 95px;
+        padding-bottom: 100px;
+      }
+      .resistance-letters {
+        font-size: clamp(39px, 10vw, 62px);
+        letter-spacing: -1px;
+      }
+      .resistance-statement {
+        margin-top: 36px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .resistance-letters .letter {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
     footer {
       padding: 45px 8%;
       border-top: 1px solid #292929;
@@ -676,14 +755,25 @@
       </div>
     </section>
 
-    <section class="section light">
+    <section class="section light resistance-section" id="connected-world">
       <div class="section-label">02 — A connected world</div>
       <h2>Resistance does not recognise borders.</h2>
       <p>
-        The emergence and spread of antimicrobial resistance
-        connects human health, animal health and the environment.
-        Understanding it requires a global perspective.
+        Resistant microorganisms and resistance genes can move across
+        communities, countries and ecosystems. Travel, trade, food, water
+        and shared environments connect places — making antimicrobial
+        resistance a global challenge.
       </p>
+      <p>
+        But our response can cross borders too. No country, community or
+        discipline can tackle AMR alone. Scientists, healthcare workers,
+        policymakers, farmers and communities must share knowledge and
+        coordinate action.
+      </p>
+      <div class="resistance-statement" aria-label="Together, we can resist the resistance.">
+        <span class="resistance-line" aria-hidden="true">TOGETHER, WE CAN</span>
+        <span class="resistance-letters" aria-hidden="true">RESIST THE RESISTANCE.</span>
+      </div>
     </section>
 
     <section class="section" id="about">
@@ -738,6 +828,34 @@
         headingObserver.observe(crisisHeading);
       } else if (crisisHeading) {
         crisisHeading.classList.add("is-entered");
+      }
+
+      // Reveal the closing statement one character at a time when it enters view.
+      const resistanceLetters = document.querySelector(".resistance-letters");
+      if (resistanceLetters) {
+        const phrase = resistanceLetters.textContent;
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduceMotion) {
+          resistanceLetters.textContent = "";
+          Array.from(phrase).forEach((character, index) => {
+            const span = document.createElement("span");
+            span.className = "letter";
+            span.textContent = character === " " ? "\\u00a0" : character;
+            span.style.setProperty("--letter-delay", (index * 42) + "ms");
+            resistanceLetters.appendChild(span);
+          });
+          if ("IntersectionObserver" in window) {
+            const statementObserver = new IntersectionObserver(entries => {
+              if (entries.some(entry => entry.isIntersecting)) {
+                resistanceLetters.classList.add("is-revealing");
+                statementObserver.disconnect();
+              }
+            }, { threshold: 0.35 });
+            statementObserver.observe(resistanceLetters);
+          } else {
+            resistanceLetters.classList.add("is-revealing");
+          }
+        }
       }
 
       const chart = document.querySelector(".amr-chart");
