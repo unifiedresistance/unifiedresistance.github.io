@@ -551,6 +551,25 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      opacity: 0;
+      transform: scale(1.035);
+      transition: opacity 1.5s ease, transform 2.2s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .resistance-section.is-visible .resistance-video {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .resistance-content {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .9s ease .2s, transform .9s cubic-bezier(.2,.7,.2,1) .2s;
+    }
+
+    .resistance-section.is-visible .resistance-content {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .resistance-video-panel::after {
@@ -658,6 +677,12 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .resistance-video,
+      .resistance-content {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
       .resistance-letters .letter {
         opacity: 1;
         transform: none;
@@ -904,6 +929,20 @@
         headingObserver.observe(crisisHeading);
       } else if (crisisHeading) {
         crisisHeading.classList.add("is-entered");
+      }
+
+      // Ease the mountain footage and section copy into view after the challenge section.
+      const resistanceSection = document.querySelector(".resistance-section");
+      if (resistanceSection && "IntersectionObserver" in window) {
+        const resistanceSectionObserver = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting)) {
+            resistanceSection.classList.add("is-visible");
+            resistanceSectionObserver.disconnect();
+          }
+        }, { threshold: 0.12 });
+        resistanceSectionObserver.observe(resistanceSection);
+      } else if (resistanceSection) {
+        resistanceSection.classList.add("is-visible");
       }
 
       // Reveal the closing statement one character at a time when it enters view.
