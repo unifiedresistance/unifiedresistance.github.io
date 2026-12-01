@@ -798,14 +798,35 @@
       min-height: 290px;
       padding: 34px 34px 30px;
       border: 1px solid rgba(255,255,255,.12);
-      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
-      transition: border-color .3s ease, transform .3s ease, background .3s ease;
+      background: #101010;
+      overflow: hidden;
+      isolation: isolate;
+      transition: border-color .3s ease, transform .3s ease;
+    }
+
+    .science-card > video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      opacity: .32;
+      pointer-events: none;
+    }
+
+    .science-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(135deg, rgba(16,16,16,.82), rgba(16,16,16,.66));
+      pointer-events: none;
     }
 
     .science-card:hover {
       border-color: rgba(36,107,253,.65);
       transform: translateY(-4px);
-      background: linear-gradient(145deg, rgba(36,107,253,.10), rgba(255,255,255,.015));
     }
 
     .science-card-number {
@@ -1252,6 +1273,9 @@
 
         <div class="science-grid">
           <article class="science-card">
+            <video autoplay muted loop playsinline preload="none" aria-hidden="true">
+              <source src="https://videos.pexels.com/video-files/8739082/8739082-uhd_1920_1440_18fps.mp4" type="video/mp4">
+            </video>
             <div class="science-card-number">01 / VARIATION</div>
             <h3>Resistance can already exist.</h3>
             <p>
@@ -1268,6 +1292,9 @@
           </article>
 
           <article class="science-card">
+            <video autoplay muted loop playsinline preload="none" aria-hidden="true">
+              <source src="https://videos.pexels.com/video-files/8739082/8739082-uhd_1920_1440_18fps.mp4" type="video/mp4">
+            </video>
             <div class="science-card-number">02 / NATURAL SELECTION</div>
             <h3>Antibiotics change the odds.</h3>
             <p>
@@ -1284,6 +1311,9 @@
           </article>
 
           <article class="science-card">
+            <video autoplay muted loop playsinline preload="none" aria-hidden="true">
+              <source src="https://videos.pexels.com/video-files/8739082/8739082-uhd_1920_1440_18fps.mp4" type="video/mp4">
+            </video>
             <div class="science-card-number">03 / HORIZONTAL GENE TRANSFER</div>
             <h3>Resistance genes can move.</h3>
             <p>
@@ -1300,6 +1330,9 @@
           </article>
 
           <article class="science-card">
+            <video autoplay muted loop playsinline preload="none" aria-hidden="true">
+              <source src="https://videos.pexels.com/video-files/8739082/8739082-uhd_1920_1440_18fps.mp4" type="video/mp4">
+            </video>
             <div class="science-card-number">04 / SPREAD</div>
             <h3>A resistant strain does not stay put.</h3>
             <p>
