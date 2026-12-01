@@ -519,9 +519,46 @@
     }
 
     .resistance-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: 0;
+      min-height: 88vh;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .resistance-video-panel {
+      position: relative;
+      min-height: 680px;
+      overflow: hidden;
+      background: #171717;
+    }
+
+    .resistance-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .resistance-video-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(16,16,16,0.02) 55%, rgba(16,16,16,0.18));
+      pointer-events: none;
+    }
+
+    .resistance-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       align-items: flex-start;
-      padding-top: 145px;
-      padding-bottom: 145px;
+      padding: 110px clamp(42px, 7vw, 112px);
+      background: #f4f4f4;
     }
 
     .resistance-section h2 {
@@ -575,10 +612,25 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 800px) {
       .resistance-section {
-        padding-top: 95px;
-        padding-bottom: 100px;
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .resistance-video-panel {
+        min-height: 48vh;
+      }
+      .resistance-content {
+        padding: 88px 8%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .resistance-content {
+        padding: 78px 8% 88px;
+      }
+      .resistance-video-panel {
+        min-height: 42vh;
       }
       .resistance-letters {
         font-size: clamp(17px, 5.2vw, 30px);
@@ -758,23 +810,30 @@
     </section>
 
     <section class="section light resistance-section" id="connected-world">
-      <div class="section-label">02 — A connected world</div>
-      <h2>Resistance Does Not Recognise Borders.</h2>
-      <p>
-        Resistant microorganisms and resistance genes can move across
-        communities, countries and ecosystems. Travel, trade, food, water
-        and shared environments connect places — making antimicrobial
-        resistance a global challenge.
-      </p>
-      <p>
-        But our response can cross borders too. No country, community or
-        discipline can tackle AMR alone. Scientists, healthcare workers,
-        policymakers, farmers and communities must share knowledge and
-        coordinate action.
-      </p>
-      <div class="resistance-statement" aria-label="Together, we can resist the resistance.">
-        <span class="resistance-line" aria-hidden="true">TOGETHER, WE CAN</span>
-        <span class="resistance-letters" aria-hidden="true">RESIST THE RESISTANCE.</span>
+      <div class="resistance-video-panel" aria-hidden="true">
+        <video class="resistance-video" autoplay muted loop playsinline preload="metadata">
+          <source src="13756033-hd_1920_1080_30fps%20(1).mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="resistance-content">
+        <div class="section-label">02 — A connected world</div>
+        <h2>Resistance Does Not Recognise Borders.</h2>
+        <p>
+          Resistant microorganisms and resistance genes can move across
+          communities, countries and ecosystems. Travel, trade, food, water
+          and shared environments connect places — making antimicrobial
+          resistance a global challenge.
+        </p>
+        <p>
+          But our response can cross borders too. No country, community or
+          discipline can tackle AMR alone. Scientists, healthcare workers,
+          policymakers, farmers and communities must share knowledge and
+          coordinate action.
+        </p>
+        <div class="resistance-statement" aria-label="Together, we can resist the resistance.">
+          <span class="resistance-line" aria-hidden="true">TOGETHER, WE CAN</span>
+          <span class="resistance-letters" aria-hidden="true">RESIST THE RESISTANCE.</span>
+        </div>
       </div>
     </section>
 
