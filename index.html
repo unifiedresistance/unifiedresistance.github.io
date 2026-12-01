@@ -330,12 +330,7 @@
     .amr-chart.is-visible .chart-value,
     .amr-chart.is-visible .chart-year { opacity: 1; }
     .chart-value, .chart-year { transition-delay: var(--reveal-delay, 0s); }
-    .amr-chart.is-visible .chart-line {
-      animation: drawLine 2.8s cubic-bezier(.5,0,.2,1) .25s forwards;
-    }
-    .amr-chart.is-visible .chart-forecast {
-      animation: drawLine 1.8s cubic-bezier(.5,0,.2,1) 2.9s forwards;
-    }
+
     .chart-point, .chart-glow { opacity: 0; transition: opacity .35s ease; }
     .amr-chart.is-visible .chart-point,
     .amr-chart.is-visible .chart-glow { opacity: 1; }
@@ -351,7 +346,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .chart-small { fill: #999; font: 11px Arial, sans-serif; letter-spacing: 1px; }
-    .chart-line {
+    .chart-segment {
       fill: none;
       stroke: #E63946;
       stroke-width: 4;
@@ -360,8 +355,7 @@
       pathLength: 1;
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
-      animation: none;
-      filter: drop-shadow(0 0 9px rgba(230,57,70,.35));
+      filter: drop-shadow(0 0 10px rgba(230,57,70,.55));
     }
     .chart-forecast {
       fill: none;
@@ -371,7 +365,16 @@
       stroke-dasharray: 10 11;
       pathLength: 1;
       stroke-dashoffset: 1;
-      animation: none;
+      filter: drop-shadow(0 0 8px rgba(230,57,70,.35));
+    }
+    .amr-chart.is-visible .segment-one {
+      animation: drawLine 1.55s cubic-bezier(.2,.7,.2,1) .25s forwards;
+    }
+    .amr-chart.is-visible .segment-two {
+      animation: drawLine .55s cubic-bezier(.2,.7,.2,1) 1.8s forwards;
+    }
+    .amr-chart.is-visible .chart-forecast {
+      animation: drawLine 1.8s cubic-bezier(.2,.7,.2,1) 2.65s forwards;
     }
     .chart-point {
       fill: #101010;
@@ -431,7 +434,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .chart-line, .chart-forecast {
+      .chart-segment, .chart-forecast {
         animation: none;
         stroke-dashoffset: 0;
       }
@@ -549,7 +552,8 @@
           <text class="chart-axis" x="72" y="309" text-anchor="end">0.5M</text>
           <text class="chart-axis" x="72" y="384" text-anchor="end">0</text>
 
-          <path class="chart-line" d="M 110 221 L 570 200 L 620 209"/>
+          <path class="chart-segment segment-one" d="M 110 221 L 570 200"/>
+          <path class="chart-segment segment-two" d="M 570 200 L 620 209"/>
           <path class="chart-forecast" d="M 620 209 L 900 93"/>
 
           <circle class="chart-point" cx="110" cy="221" r="7"/>
