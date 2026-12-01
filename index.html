@@ -1785,8 +1785,15 @@
           return;
         }
 
-        // Start both SVG tracers now, not when the page initially loads.
-        chart.querySelectorAll("animateMotion").forEach(motion => motion.beginElement());
+        // Start SVG tracers when supported. A tracer failure must never
+        // prevent the numeric counters below from running.
+        chart.querySelectorAll("animateMotion").forEach(motion => {
+          try {
+            if (typeof motion.beginElement === "function") motion.beginElement();
+          } catch (error) {
+            // Keep the chart counters working even if SVG motion is unsupported.
+          }
+        });
 
         // The blue tracer reaches the forecast endpoint after 0.25s + 4.2s.
         // Trigger a restrained crimson wash only within this section.
