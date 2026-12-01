@@ -885,12 +885,51 @@
     }
 
     .mechanism-book {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       margin-top: 34px;
       border-top: 1px solid rgba(255,255,255,.18);
       border-bottom: 1px solid rgba(255,255,255,.18);
+      background: #101010;
+    }
+
+    .book-animation-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: #101010;
+    }
+
+    .book-animation-bg iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      opacity: 0;
+      filter: saturate(.78);
+      transform: scale(1.02);
+      transition: opacity .85s ease;
+      pointer-events: none;
+    }
+
+    .book-animation-bg iframe.is-active { opacity: .3; }
+
+    .book-animation-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(16,16,16,.86), rgba(16,16,16,.64)),
+        linear-gradient(0deg, rgba(16,16,16,.72), rgba(16,16,16,.38));
     }
 
     .book-topline {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -926,6 +965,8 @@
     .book-arrow:disabled { opacity: .3; cursor: default; }
 
     .mechanism-pages {
+      position: relative;
+      z-index: 1;
       display: flex;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
@@ -970,6 +1011,8 @@
     }
 
     .book-progress {
+      position: relative;
+      z-index: 1;
       height: 2px;
       background: rgba(255,255,255,.12);
     }
@@ -980,6 +1023,19 @@
       height: 100%;
       background: #246bfd;
       transition: width .25s ease;
+    }
+
+    .mechanism-attribution {
+      margin-top: 13px;
+      color: #777;
+      font-size: 10px;
+      line-height: 1.6;
+      letter-spacing: .2px;
+    }
+
+    .mechanism-attribution a {
+      color: #aaa;
+      text-underline-offset: 3px;
     }
 
     .mechanism-source {
@@ -1444,6 +1500,10 @@
             in different ways, depending on the antibiotic and the organism.
           </p>
           <div class="mechanism-book" aria-label="Four pages explaining bacterial resistance mechanisms">
+            <div class="book-animation-bg" aria-hidden="true">
+              <iframe id="book-animation-a" title="" tabindex="-1" loading="eager" allow="autoplay"></iframe>
+              <iframe id="book-animation-b" title="" tabindex="-1" loading="eager" allow="autoplay"></iframe>
+            </div>
             <div class="book-topline">
               <span class="book-page-count" id="book-page-count">01 <span>/ 04</span></span>
               <div class="book-controls">
@@ -1475,6 +1535,7 @@
             </div>
             <div class="book-progress" aria-hidden="true"><span id="book-progress-fill"></span></div>
           </div>
+          <p class="mechanism-attribution">Animations by Gary E. Kaiser, Ph.D., Community College of Baltimore County · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · Used with attribution</p>
           <a class="mechanism-source" href="https://www.nature.com/articles/s41579-022-00820-y" target="_blank" rel="noopener noreferrer">Peer-reviewed review: molecular mechanisms of antibiotic resistance ↗</a>
         </div>
 
@@ -1607,9 +1668,52 @@
       if (mechanismPages) {
         const pages = Array.from(mechanismPages.querySelectorAll(".mechanism-page"));
         let currentPage = 0;
+        const animationUrls = [
+          "https://cwoer.ccbcmd.edu/science/microbiology/lecture/unit2/control/enzyme_inactivate_fl.html",
+          "https://cwoer.ccbcmd.edu/science/microbiology/lecture/unit2/control/alter_target_fl.html",
+          "https://cwoer.ccbcmd.edu/science/microbiology/lecture/unit2/control/alter_porin_fl.html",
+          "https://cwoer.ccbcmd.edu/science/microbiology/lecture/unit2/control/alter_pumpout_fl.html"
+        ];
+        const animationFrames = [
+          document.querySelector("#book-animation-a"),
+          document.querySelector("#book-animation-b")
+        ];
+        let activeAnimationFrame = 0;
+        let requestedAnimationPage = 0;
+
+        const showBookAnimation = (pageIndex) => {
+          if (!animationFrames.every(Boolean) || pageIndex === requestedAnimationPage && animationFrames[activeAnimationFrame].classList.contains("is-active")) return;
+          requestedAnimationPage = pageIndex;
+          const nextFrameIndex = 1 - activeAnimationFrame;
+          const nextFrame = animationFrames[nextFrameIndex];
+          const oldFrame = animationFrames[activeAnimationFrame];
+          nextFrame.classList.remove("is-active");
+          nextFrame.title = pages[pageIndex].querySelector("h4")?.textContent || "Resistance mechanism animation";
+          nextFrame.onload = () => {
+            nextFrame.classList.add("is-active");
+            oldFrame.classList.remove("is-active");
+            activeAnimationFrame = nextFrameIndex;
+          };
+          nextFrame.src = animationUrls[pageIndex];
+          window.setTimeout(() => {
+            if (nextFrame.contentWindow && nextFrame.src === animationUrls[pageIndex]) {
+              nextFrame.classList.add("is-active");
+              oldFrame.classList.remove("is-active");
+              activeAnimationFrame = nextFrameIndex;
+            }
+          }, 1400);
+        };
+
+        if (animationFrames[0]) {
+          animationFrames[0].title = "Drug inactivation animation";
+          animationFrames[0].src = animationUrls[0];
+          animationFrames[0].addEventListener("load", () => animationFrames[0].classList.add("is-active"), { once: true });
+        }
+
         const updateBook = () => {
           const pageWidth = mechanismPages.clientWidth || 1;
           currentPage = Math.max(0, Math.min(pages.length - 1, Math.round(mechanismPages.scrollLeft / pageWidth)));
+          if (currentPage !== requestedAnimationPage) showBookAnimation(currentPage);
           if (bookPageCount) bookPageCount.innerHTML = String(currentPage + 1).padStart(2, "0") + " <span>/ 04</span>";
           if (bookProgress) bookProgress.style.width = ((currentPage + 1) / pages.length * 100) + "%";
           if (bookPrev) bookPrev.disabled = currentPage === 0;
