@@ -259,12 +259,35 @@
 
 
     .crisis-section {
+      position: relative;
       min-height: 100vh;
       padding: 140px 8% 120px;
       background:
         radial-gradient(ellipse at 78% 55%, rgba(230,57,70,0.10), transparent 42%),
         linear-gradient(180deg, #101010 0%, #141414 100%);
       overflow: hidden;
+      isolation: isolate;
+      transition: background 1.2s ease;
+    }
+
+    .crisis-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(ellipse at 78% 55%, rgba(230,57,70,0.22), transparent 62%);
+      transition: opacity 1.1s ease;
+    }
+
+    .crisis-section.impact-reached::before {
+      opacity: 1;
+    }
+
+    .crisis-heading, .amr-chart {
+      position: relative;
+      z-index: 1;
     }
 
     .crisis-heading {
@@ -689,6 +712,13 @@
           values.forEach(el => el.textContent = Number(el.dataset.count).toFixed(2) + "M");
           summaryValues.forEach(el => el.textContent = Number(el.dataset.countup).toFixed(2) + "M");
           return;
+        }
+
+        // The blue tracer reaches the forecast endpoint after 0.25s + 4.2s.
+        // Trigger a restrained crimson wash only within this section.
+        const crisisSection = chart.closest(".crisis-section");
+        if (crisisSection) {
+          window.setTimeout(() => crisisSection.classList.add("impact-reached"), 4450);
         }
 
         values.forEach(el => countTo(el, Number(el.dataset.count), Number(el.dataset.delay)));
