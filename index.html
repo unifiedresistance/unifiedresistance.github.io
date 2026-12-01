@@ -690,6 +690,251 @@
       }
     }
 
+    /* Science explainer */
+    .science-section {
+      position: relative;
+      background: #101010;
+      color: #f4f4f4;
+      overflow: hidden;
+      padding: 0 8% 120px;
+      isolation: isolate;
+    }
+
+    .science-hero {
+      position: relative;
+      min-height: 68vh;
+      margin: 0 -9.52%;
+      padding: 150px 12% 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      isolation: isolate;
+      background: #101010;
+    }
+
+    .science-hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      opacity: .58;
+    }
+
+    .science-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(16,16,16,.94), rgba(16,16,16,.58) 68%, rgba(16,16,16,.35)),
+        linear-gradient(0deg, #101010 0%, transparent 42%, rgba(16,16,16,.22) 100%);
+    }
+
+    .science-hero .section-label {
+      color: #fff;
+      background: #246bfd;
+      display: inline-block;
+      width: fit-content;
+      padding: 9px 13px;
+      margin-bottom: 24px;
+    }
+
+    .science-hero h2 {
+      max-width: 900px;
+      font-size: clamp(42px, 6.5vw, 82px);
+      line-height: .99;
+      letter-spacing: -4px;
+    }
+
+    .science-hero h2 span { color: #E63946; }
+
+    .science-hero p {
+      max-width: 650px;
+      color: #ddd;
+      font-size: 16px;
+      line-height: 1.85;
+      margin-top: 26px;
+    }
+
+    .science-video-credit {
+      position: absolute;
+      right: 6%;
+      bottom: 24px;
+      color: rgba(244,244,244,.65);
+      font-size: 10px;
+      letter-spacing: .5px;
+    }
+
+    .science-video-credit a {
+      color: rgba(244,244,244,.82);
+      text-underline-offset: 3px;
+    }
+
+    .science-body {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding-top: 82px;
+    }
+
+    .science-intro {
+      max-width: 720px;
+      margin-bottom: 42px;
+      color: #aaa;
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .science-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .science-card {
+      position: relative;
+      min-height: 290px;
+      padding: 34px 34px 30px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+      transition: border-color .3s ease, transform .3s ease, background .3s ease;
+    }
+
+    .science-card:hover {
+      border-color: rgba(36,107,253,.65);
+      transform: translateY(-4px);
+      background: linear-gradient(145deg, rgba(36,107,253,.10), rgba(255,255,255,.015));
+    }
+
+    .science-card-number {
+      color: #E63946;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .science-card h3 {
+      color: #f4f4f4;
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: -1px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .science-card p {
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .science-card a {
+      display: inline-block;
+      margin-top: 22px;
+      color: #8fb0ff;
+      font-size: 11px;
+      letter-spacing: .6px;
+      text-decoration-color: rgba(143,176,255,.45);
+      text-underline-offset: 4px;
+    }
+
+    .science-mechanisms {
+      margin-top: 68px;
+      padding: 38px;
+      border-left: 2px solid #246bfd;
+      background: rgba(255,255,255,.035);
+    }
+
+    .science-mechanisms h3 {
+      color: #f4f4f4;
+      font-size: clamp(24px, 3vw, 34px);
+      margin-bottom: 14px;
+      letter-spacing: -1px;
+    }
+
+    .science-mechanisms > p {
+      max-width: 760px;
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .mechanism-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mechanism-item {
+      padding: 18px 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      color: #ddd;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .mechanism-item strong {
+      display: block;
+      color: #f4f4f4;
+      margin-bottom: 7px;
+    }
+
+    .science-takeaway {
+      margin-top: 58px;
+      padding: 34px 0 0;
+      border-top: 1px solid rgba(255,255,255,.14);
+    }
+
+    .science-takeaway .takeaway-label {
+      color: #8fb0ff;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .science-takeaway h3 {
+      max-width: 900px;
+      margin-top: 16px;
+      color: #E63946;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(38px, 6vw, 72px);
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .science-takeaway p {
+      max-width: 700px;
+      margin-top: 18px;
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 760px) {
+      .science-section { padding: 0 6% 85px; }
+      .science-hero {
+        min-height: 72vh;
+        margin: 0 -6.82%;
+        padding: 120px 8% 100px;
+      }
+      .science-hero h2 { letter-spacing: -2px; }
+      .science-grid { grid-template-columns: 1fr; }
+      .science-card { min-height: auto; padding: 28px 24px; }
+      .mechanism-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .science-mechanisms { padding: 28px 22px; }
+    }
+
+    @media (max-width: 420px) {
+      .mechanism-list { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .science-card { transition: none; }
+      .science-card:hover { transform: none; }
+    }
+
     footer {
       padding: 45px 8%;
       border-top: 1px solid #292929;
@@ -877,8 +1122,107 @@
       </div>
     </section>
 
+    <section class="science-section" id="science-behind-amr">
+      <div class="science-hero">
+        <video autoplay muted loop playsinline preload="none" aria-hidden="true">
+          <source src="https://videos.pexels.com/video-files/8739082/8739082-uhd_1920_1440_18fps.mp4" type="video/mp4">
+        </video>
+        <div class="section-label">03 — The science</div>
+        <h2>How Does <span>Resistance</span> Actually Develop?</h2>
+        <p>
+          Antimicrobial resistance is a biological process shaped by genetic variation,
+          selection and the movement of resistance genes. To understand the crisis,
+          start at the level of a bacterial population.
+        </p>
+        <div class="science-video-credit">Background footage: <a href="https://www.pexels.com/video/footage-of-microscopic-organisms-8739082/" target="_blank" rel="noopener noreferrer">Pexels / turek</a></div>
+      </div>
+
+      <div class="science-body">
+        <p class="science-intro">
+          Resistance does not mean that a person's body becomes resistant to antibiotics.
+          It means that microorganisms — here, specifically bacteria — can survive medicines
+          that would normally stop them or kill them.
+        </p>
+
+        <div class="science-grid">
+          <article class="science-card">
+            <div class="science-card-number">01 / VARIATION</div>
+            <h3>Resistance can already exist.</h3>
+            <p>
+              Bacterial populations are not always genetically identical. Random mutations
+              can sometimes change a bacterial feature in a way that reduces a drug's effect.
+              Some bacteria may also already carry resistance genes acquired from other bacteria.
+              Mutations do not happen because bacteria consciously try to escape a medicine.
+            </p>
+            <a href="https://www.reactgroup.org/toolbox/understand/antibiotic-resistance/mutation-and-selection/" target="_blank" rel="noopener noreferrer">Explore mutations and selection ↗</a>
+          </article>
+
+          <article class="science-card">
+            <div class="science-card-number">02 / NATURAL SELECTION</div>
+            <h3>Antibiotics change the odds.</h3>
+            <p>
+              When an antibiotic is used, susceptible bacteria are killed or their growth is
+              inhibited. Bacteria with a relevant resistance trait may survive and reproduce.
+              Across generations, resistant bacteria can make up a larger share of the population.
+              The medicine selects for resistance; it does not deliberately teach bacteria to resist.
+            </p>
+            <a href="https://www.cdc.gov/antimicrobial-resistance/about/index.html" target="_blank" rel="noopener noreferrer">How antimicrobial use drives selection ↗</a>
+          </article>
+
+          <article class="science-card">
+            <div class="science-card-number">03 / HORIZONTAL GENE TRANSFER</div>
+            <h3>Resistance genes can move.</h3>
+            <p>
+              Bacteria can pass genetic material between cells — not only from a parent cell
+              to its descendants. This is called horizontal gene transfer. It can occur through
+              conjugation, transformation or transduction, and can spread resistance genes between
+              bacteria, including in some cases across species.
+            </p>
+            <a href="https://www.cdc.gov/antimicrobial-resistance/media/pdfs/how-ar-moves-508.pdf" target="_blank" rel="noopener noreferrer">See how resistance moves between bacteria ↗</a>
+          </article>
+
+          <article class="science-card">
+            <div class="science-card-number">04 / SPREAD</div>
+            <h3>A resistant strain does not stay put.</h3>
+            <p>
+              Resistant bacteria can spread between people, through healthcare settings and
+              communities, and through connected animal and environmental systems. Resistance
+              genes can also move between bacteria. This is one reason antimicrobial resistance
+              is a shared public-health challenge rather than an isolated problem.
+            </p>
+            <a href="https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance" target="_blank" rel="noopener noreferrer">WHO: antimicrobial resistance ↗</a>
+          </article>
+        </div>
+
+        <div class="science-mechanisms">
+          <h3>How can bacteria withstand a drug?</h3>
+          <p>
+            Having a resistance trait is one part of the story. The trait can protect bacteria
+            in different ways, depending on the antibiotic and the organism.
+          </p>
+          <div class="mechanism-list">
+            <div class="mechanism-item"><strong>Drug inactivation</strong>Enzymes break down or modify the antibiotic.</div>
+            <div class="mechanism-item"><strong>Target alteration</strong>The drug's usual target changes, reducing the drug's ability to bind.</div>
+            <div class="mechanism-item"><strong>Reduced entry</strong>Changes in the cell envelope limit how much drug gets inside.</div>
+            <div class="mechanism-item"><strong>Drug efflux</strong>Pumps move the antibiotic back out of the cell.</div>
+          </div>
+          <a href="https://www.nature.com/articles/s41579-022-00820-y" target="_blank" rel="noopener noreferrer">Peer-reviewed review: molecular mechanisms of antibiotic resistance ↗</a>
+        </div>
+
+        <div class="science-takeaway">
+          <div class="takeaway-label">The key idea</div>
+          <h3>Resistance is evolution in action.</h3>
+          <p>
+            Genetic variation provides the possibilities. Selection changes which bacteria
+            thrive. Gene transfer can move resistance between bacteria. Together, these
+            processes help explain how resistance emerges and spreads.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="about">
-      <div class="section-label">03 — The initiative</div>
+      <div class="section-label">04 — The initiative</div>
       <h2>Knowledge is the beginning of action.</h2>
       <p>
         UNified ReSISTANCE is an independent youth-led science
