@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,13 +38,11 @@
     }
 
     .brand img {
-  width: 180px;
-  height: auto;
-  display: block;
-  object-fit: contain;
-}
-
-   
+      width: 180px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
 
     nav a {
       color: #f4f4f4;
@@ -66,14 +63,35 @@
       padding: 120px 8%;
       overflow: hidden;
       isolation: isolate;
- 
+    }
 
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.48),
+        rgba(0, 0, 0, 0.62)
+      );
+      z-index: -2;
+      pointer-events: none;
+    }
 
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
-      z-index: -2;
+      z-index: -4;
       background:
         radial-gradient(ellipse at 50% 48%,
           rgba(36,107,253,0.16),
@@ -93,6 +111,7 @@
         inset 0 0 100px rgba(36,107,253,0.05);
       z-index: -1;
       animation: rotate 45s linear infinite;
+      pointer-events: none;
     }
 
     .eyebrow {
@@ -118,14 +137,14 @@
 
     .tagline {
       margin-top: 30px;
-      color: #aaa;
+      color: #ddd;
       font-size: clamp(14px, 2vw, 17px);
       letter-spacing: 1px;
     }
 
     .intro {
       max-width: 570px;
-      color: #888;
+      color: #ccc;
       line-height: 1.8;
       font-size: 14px;
       margin-top: 20px;
@@ -159,7 +178,7 @@
     }
 
     .secondary {
-      border: 1px solid #555;
+      border: 1px solid #aaa;
       color: white;
     }
 
@@ -171,7 +190,7 @@
     .scroll {
       position: absolute;
       bottom: 35px;
-      color: #666;
+      color: #bbb;
       font-size: 10px;
       letter-spacing: 4px;
     }
@@ -241,6 +260,7 @@
 
     @media (max-width: 600px) {
       nav { padding: 22px 6%; }
+      .brand img { width: 145px; }
       h1 { letter-spacing: -2px; }
       .section { padding: 90px 8%; }
       .section h2 { letter-spacing: -1.5px; }
@@ -258,19 +278,18 @@
 <body>
   <nav>
     <div class="brand">
-  <img src="logo.png" alt="UNified ReSISTANCE logo">
-</div>
+      <img src="logo.png" alt="UNified ReSISTANCE logo">
+    </div>
     <a href="#about">About the initiative</a>
   </nav>
 
   <main>
-    <section class="hero"><section class="hero">
-  <video class="hero-video" autoplay muted loop playsinline>
-    <source src="earth.mp4" type="video/mp4">
-  </video>
-  <div class="hero-overlay"></div>
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="earth.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay" aria-hidden="true"></div>
 
-  <div class="eyebrow">Science · Awareness · Action</div>
       <div class="eyebrow">Science · Awareness · Action</div>
 
       <h1>
