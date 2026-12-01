@@ -38,15 +38,14 @@
       z-index: 10;
     }
 
-    .brand {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
+    .brand img {
+  width: 180px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
 
-    .brand span {
-      color: #246bfd;
-    }
+   
 
     nav a {
       color: #f4f4f4;
@@ -257,7 +256,9 @@
 
 <body>
   <nav>
-    <div class="brand">UNified <span>ReSISTANCE</span></div>
+    <div class="brand">
+  <img src="logo.png" alt="UNified ReSISTANCE logo">
+</div>
     <a href="#about">About the initiative</a>
   </nav>
 
