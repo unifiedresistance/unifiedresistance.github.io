@@ -383,6 +383,25 @@
     }
     .chart-point.forecast { fill: #E63946; }
     .chart-glow { fill: rgba(230,57,70,0.12); }
+    .chart-tracer-halo {
+      fill: rgba(36,107,253,0.22);
+      opacity: 0;
+      filter: drop-shadow(0 0 12px rgba(36,107,253,.9));
+      pointer-events: none;
+    }
+    .chart-tracer {
+      fill: #6fa0ff;
+      stroke: #f4f4f4;
+      stroke-width: 2;
+      opacity: 0;
+      filter: drop-shadow(0 0 8px rgba(36,107,253,1));
+      pointer-events: none;
+    }
+    .amr-chart.is-visible .chart-tracer-halo,
+    .amr-chart.is-visible .chart-tracer {
+      opacity: 1;
+      transition: opacity .25s ease .2s;
+    }
 
     .chart-bottom {
       display: flex;
@@ -438,6 +457,7 @@
         animation: none;
         stroke-dashoffset: 0;
       }
+      .chart-tracer, .chart-tracer-halo { display: none; }
     }
 
     footer {
@@ -561,6 +581,14 @@
           <circle class="chart-point" cx="620" cy="209" r="7"/>
           <circle class="chart-glow" cx="900" cy="93" r="24"/>
           <circle class="chart-point forecast" cx="900" cy="93" r="8"/>
+
+          <!-- Blue tracer follows the complete red line, including the forecast. -->
+          <circle class="chart-tracer-halo" r="15" cx="110" cy="221">
+            <animateMotion path="M 110 221 L 570 200 L 620 209 L 900 93" begin="0.25s" dur="4.2s" fill="freeze" calcMode="paced"/>
+          </circle>
+          <circle class="chart-tracer" r="6" cx="110" cy="221">
+            <animateMotion path="M 110 221 L 570 200 L 620 209 L 900 93" begin="0.25s" dur="4.2s" fill="freeze" calcMode="paced"/>
+          </circle>
 
           <text class="chart-value" data-count="1.06" data-delay="350" x="110" y="195" text-anchor="middle">0.00M</text>
           <text class="chart-value" data-count="1.20" data-delay="2250" x="570" y="174" text-anchor="middle">0.00M</text>
