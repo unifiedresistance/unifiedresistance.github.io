@@ -325,8 +325,11 @@
     .chart-grid { stroke: rgba(255,255,255,0.10); stroke-width: 1; }
     .chart-axis { fill: #777; font: 12px Arial, sans-serif; }
     .chart-year { fill: #aaa; font: 13px Arial, sans-serif; }
-    .chart-value { fill: #f4f4f4; font: 600 17px Arial, sans-serif; opacity: 0; transition: opacity .35s ease; }
-    .amr-chart.is-visible .chart-value { opacity: 1; }
+    .chart-value { fill: #f4f4f4; font: 600 17px Arial, sans-serif; opacity: 0; transition: opacity .4s ease; }
+    .chart-year { opacity: 0; transition: opacity .4s ease; }
+    .amr-chart.is-visible .chart-value,
+    .amr-chart.is-visible .chart-year { opacity: 1; }
+    .chart-value, .chart-year { transition-delay: var(--reveal-delay, 0s); }
     .amr-chart.is-visible .chart-line {
       animation: drawLine 2.8s cubic-bezier(.5,0,.2,1) .25s forwards;
     }
@@ -619,7 +622,14 @@
       if (!chart) return;
 
       const values = chart.querySelectorAll(".chart-value[data-count]");
+      const yearLabels = chart.querySelectorAll(".chart-year");
       const summaryValues = chart.querySelectorAll("[data-countup]");
+
+      // Reveal each year and its value in sequence, with the forecast last.
+      values.forEach(el => el.style.setProperty("--reveal-delay", (Number(el.dataset.delay) / 1000) + "s"));
+      [350, 2250, 2950, 4650].forEach((delay, index) => {
+        if (yearLabels[index]) yearLabels[index].style.setProperty("--reveal-delay", (delay / 1000) + "s");
+      });
 
       function countTo(element, target, delay, duration = 950) {
         window.setTimeout(() => {
