@@ -758,6 +758,19 @@
       letter-spacing: -1.5px;
     }
 
+    .science-hero h2 .science-resistance-letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .38s ease, transform .48s cubic-bezier(.2,.7,.2,1);
+      transition-delay: var(--letter-delay, 0ms);
+    }
+
+    .science-hero h2 .science-resistance-word.is-revealing .science-resistance-letter {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .science-hero p {
       max-width: 650px;
       color: #ddd;
@@ -1411,7 +1424,7 @@
           <source src="https://videos.pexels.com/video-files/8739082/8739082-uhd_1920_1440_18fps.mp4" type="video/mp4">
         </video>
         <div class="section-label">03 — The science</div>
-        <h2>How Does <span>Resistance</span> Actually Develop?</h2>
+        <h2 aria-label="How Does Resistance Actually Develop?">How Does <span class="science-resistance-word">Resistance</span> Actually Develop?</h2>
         <p>
           Antimicrobial resistance is a biological process shaped by genetic variation,
           selection and the movement of resistance genes. To understand the crisis,
@@ -1664,6 +1677,36 @@
             statementObserver.observe(resistanceLetters);
           } else {
             resistanceLetters.classList.add("is-revealing");
+          }
+        }
+      }
+
+      // Reveal the word "Resistance" letter by letter when the science heading enters view.
+      const scienceResistanceWord = document.querySelector(".science-resistance-word");
+      if (scienceResistanceWord) {
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduceMotion) {
+          const word = scienceResistanceWord.textContent;
+          scienceResistanceWord.textContent = "";
+          Array.from(word).forEach((character, index) => {
+            const letter = document.createElement("span");
+            letter.className = "science-resistance-letter";
+            letter.textContent = character;
+            letter.style.setProperty("--letter-delay", (index * 55) + "ms");
+            scienceResistanceWord.appendChild(letter);
+          });
+
+          const scienceHeading = scienceResistanceWord.closest("h2");
+          if ("IntersectionObserver" in window) {
+            const scienceHeadingObserver = new IntersectionObserver(entries => {
+              if (entries.some(entry => entry.isIntersecting)) {
+                scienceResistanceWord.classList.add("is-revealing");
+                scienceHeadingObserver.disconnect();
+              }
+            }, { threshold: 0.35 });
+            scienceHeadingObserver.observe(scienceHeading);
+          } else {
+            scienceResistanceWord.classList.add("is-revealing");
           }
         }
       }
