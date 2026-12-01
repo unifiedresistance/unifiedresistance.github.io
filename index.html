@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>UNified ReSISTANCE | A silent crisis. A global consequence.</title>
+  <meta name="description" content="An independent youth-led science communication initiative dedicated to improving understanding of antimicrobial resistance.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #101010;
+      color: #f4f4f4;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 28px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .brand {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      color: #246bfd;
+    }
+
+    nav a {
+      color: #f4f4f4;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 8%;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse at 50% 48%,
+          rgba(36,107,253,0.16),
+          transparent 55%),
+        #101010;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: min(70vw, 680px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(36,107,253,0.18);
+      border-radius: 50%;
+      box-shadow:
+        0 0 100px rgba(36,107,253,0.08),
+        inset 0 0 100px rgba(36,107,253,0.05);
+      z-index: -1;
+      animation: rotate 45s linear infinite;
+    }
+
+    .eyebrow {
+      color: #8b9bbd;
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      max-width: 1000px;
+      font-size: clamp(48px, 8vw, 104px);
+      line-height: 0.98;
+      letter-spacing: -5px;
+      font-weight: 600;
+      animation: appear 1.2s ease both;
+    }
+
+    h1 span {
+      color: #246bfd;
+    }
+
+    .tagline {
+      margin-top: 30px;
+      color: #aaa;
+      font-size: clamp(14px, 2vw, 17px);
+      letter-spacing: 1px;
+    }
+
+    .intro {
+      max-width: 570px;
+      color: #888;
+      line-height: 1.8;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 38px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .actions a {
+      text-decoration: none;
+      padding: 15px 24px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .primary {
+      background: #246bfd;
+      color: white;
+    }
+
+    .primary:hover {
+      background: #174fc4;
+      transform: translateY(-3px);
+    }
+
+    .secondary {
+      border: 1px solid #555;
+      color: white;
+    }
+
+    .secondary:hover {
+      border-color: #246bfd;
+      color: #8fb0ff;
+    }
+
+    .scroll {
+      position: absolute;
+      bottom: 35px;
+      color: #666;
+      font-size: 10px;
+      letter-spacing: 4px;
+    }
+
+    .section {
+      min-height: 75vh;
+      padding: 130px 12%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section.light {
+      background: #f4f4f4;
+      color: #101010;
+    }
+
+    .section-label {
+      color: #246bfd;
+      font-size: 11px;
+      letter-spacing: 4px;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+    }
+
+    .section h2 {
+      font-size: clamp(38px, 6vw, 76px);
+      line-height: 1.05;
+      max-width: 850px;
+      letter-spacing: -3px;
+    }
+
+    .section p {
+      max-width: 650px;
+      margin-top: 30px;
+      line-height: 1.9;
+      color: #888;
+      font-size: 16px;
+    }
+
+    .light p {
+      color: #555;
+    }
+
+    footer {
+      padding: 45px 8%;
+      border-top: 1px solid #292929;
+      color: #777;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 22px 6%; }
+      h1 { letter-spacing: -2px; }
+      .section { padding: 90px 8%; }
+      .section h2 { letter-spacing: -1.5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="brand">UNified <span>ReSISTANCE</span></div>
+    <a href="#about">About the initiative</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Science · Awareness · Action</div>
+
+      <h1>
+        A silent crisis.<br>
+        A global <span>consequence.</span>
+      </h1>
+
+      <div class="tagline">
+        Resisting antimicrobial resistance through awareness.
+      </div>
+
+      <p class="intro">
+        Antimicrobial resistance is changing the future of medicine.
+        Understand the science, explore the evidence and discover why it matters.
+      </p>
+
+      <div class="actions">
+        <a href="#science" class="primary">Explore the science ↗</a>
+        <a href="#about" class="secondary">About the initiative</a>
+      </div>
+
+      <div class="scroll">SCROLL TO EXPLORE ↓</div>
+    </section>
+
+    <section class="section" id="science">
+      <div class="section-label">01 — The challenge</div>
+      <h2>What happens when medicines stop working?</h2>
+      <p>
+        Antimicrobial resistance occurs when microorganisms develop
+        the ability to survive medicines that once controlled or
+        eliminated them. It threatens the treatment of infections
+        and challenges modern healthcare.
+      </p>
+    </section>
+
+    <section class="section light">
+      <div class="section-label">02 — A connected world</div>
+      <h2>Resistance does not recognise borders.</h2>
+      <p>
+        The emergence and spread of antimicrobial resistance
+        connects human health, animal health and the environment.
+        Understanding it requires a global perspective.
+      </p>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-label">03 — The initiative</div>
+      <h2>Knowledge is the beginning of action.</h2>
+      <p>
+        UNified ReSISTANCE is an independent youth-led science
+        communication initiative dedicated to improving understanding
+        of antimicrobial resistance through accessible scientific
+        education, research-based information and public awareness.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    UNified ReSISTANCE<br>
+    An independent educational initiative. Not affiliated with the United Nations or WHO.<br>
+    Science · Awareness · Action
+  </footer>
+</body>
+</html>
