@@ -800,7 +800,12 @@
             revealChart();
             observer.disconnect();
           }
-        }, { threshold: 0.28 });
+        }, {
+          // Start only when the chart itself has entered the main viewing area,
+          // not while the visitor is still moving through the hero transition.
+          rootMargin: "0px 0px -35% 0px",
+          threshold: 0
+        });
         observer.observe(chart);
       } else {
         revealChart();
