@@ -641,10 +641,10 @@
 
           <!-- Blue tracer follows the complete red line, including the forecast. -->
           <circle class="chart-tracer-halo" r="15" cx="0" cy="0">
-            <animateMotion path="M 110 221 L 570 200 L 620 209 L 900 93" begin="0.25s" dur="4.2s" fill="freeze" calcMode="paced"/>
+            <animateMotion path="M 110 221 L 570 200 L 620 209 L 900 93" begin="indefinite" dur="4.2s" fill="freeze" calcMode="paced"/>
           </circle>
           <circle class="chart-tracer" r="6" cx="0" cy="0">
-            <animateMotion path="M 110 221 L 570 200 L 620 209 L 900 93" begin="0.25s" dur="4.2s" fill="freeze" calcMode="paced"/>
+            <animateMotion path="M 110 221 L 570 200 L 620 209 L 900 93" begin="indefinite" dur="4.2s" fill="freeze" calcMode="paced"/>
           </circle>
 
           <text class="chart-value" data-count="1.06" data-delay="350" x="110" y="195" text-anchor="middle">0.00M</text>
@@ -780,6 +780,9 @@
           summaryValues.forEach(el => el.textContent = Number(el.dataset.countup).toFixed(2) + "M");
           return;
         }
+
+        // Start both SVG tracers now, not when the page initially loads.
+        chart.querySelectorAll("animateMotion").forEach(motion => motion.beginElement());
 
         // The blue tracer reaches the forecast endpoint after 0.25s + 4.2s.
         // Trigger a restrained crimson wash only within this section.
