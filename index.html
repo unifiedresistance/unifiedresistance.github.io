@@ -1093,6 +1093,19 @@
       line-height: 1;
     }
 
+    .science-takeaway h3 .takeaway-letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .38s ease, transform .48s cubic-bezier(.2,.7,.2,1);
+      transition-delay: var(--letter-delay, 0ms);
+    }
+
+    .science-takeaway h3.is-revealing .takeaway-letter {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .science-takeaway p {
       max-width: 700px;
       margin-top: 18px;
@@ -1575,7 +1588,7 @@
 
         <div class="science-takeaway">
           <div class="takeaway-label">The key idea</div>
-          <h3>Resistance is evolution in action.</h3>
+          <h3 class="science-takeaway-reveal" aria-label="Resistance is evolution in action.">Resistance is evolution in action.</h3>
           <p>
             Genetic variation provides the possibilities. Selection changes which bacteria
             thrive. Gene transfer can move resistance between bacteria. Together, these
@@ -1707,6 +1720,35 @@
             scienceHeadingObserver.observe(scienceHeading);
           } else {
             scienceResistanceWord.classList.add("is-revealing");
+          }
+        }
+      }
+
+      // Reveal the science takeaway sentence letter by letter when it enters view.
+      const takeawayHeading = document.querySelector(".science-takeaway-reveal");
+      if (takeawayHeading) {
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduceMotion) {
+          const phrase = takeawayHeading.textContent;
+          takeawayHeading.textContent = "";
+          Array.from(phrase).forEach((character, index) => {
+            const letter = document.createElement("span");
+            letter.className = "takeaway-letter";
+            letter.textContent = character === " " ? String.fromCharCode(160) : character;
+            letter.style.setProperty("--letter-delay", (index * 42) + "ms");
+            takeawayHeading.appendChild(letter);
+          });
+
+          if ("IntersectionObserver" in window) {
+            const takeawayObserver = new IntersectionObserver(entries => {
+              if (entries.some(entry => entry.isIntersecting)) {
+                takeawayHeading.classList.add("is-revealing");
+                takeawayObserver.disconnect();
+              }
+            }, { threshold: 0.35 });
+            takeawayObserver.observe(takeawayHeading);
+          } else {
+            takeawayHeading.classList.add("is-revealing");
           }
         }
       }
