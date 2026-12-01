@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Take a short five-question quiz to test your understanding of antimicrobial resistance and earn a Certificate of AWAREness.">
+  <title>AMR Awareness Quiz | Unified ReSISTANCE</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#101010;--panel:#171717;--white:#f4f4f4;--muted:#969696;--blue:#246bfd;--red:#e63946;--line:#303030}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",Arial,sans-serif;min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    .topbar{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .brand{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+    .brand img{width:38px;height:38px;object-fit:contain}
+    .back{font-size:12px;color:#aaa;letter-spacing:1px;text-transform:uppercase}
+    .back:hover{color:white}
+    main{width:min(850px,88%);margin:0 auto;padding:85px 0 110px}
+    .eyebrow{color:var(--blue);font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:22px}
+    h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-3px;margin:0;max-width:780px}
+    h1 em{font-family:"Cormorant Garamond",serif;color:var(--red);font-weight:600}
+    .intro{max-width:610px;color:#aaa;line-height:1.8;font-size:15px;margin:24px 0 42px}
+    .quiz-shell{border:1px solid var(--line);background:linear-gradient(145deg,#191919,#121212);padding:clamp(22px,5vw,42px);min-height:310px}
+    .quiz-meta{display:flex;justify-content:space-between;align-items:center;color:#888;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
+    .progress{height:2px;background:#333;margin-bottom:35px;overflow:hidden}
+    .progress span{height:100%;width:0;background:var(--blue);display:block;transition:width .3s ease}
+    .question{font-size:clamp(21px,3.4vw,30px);line-height:1.3;letter-spacing:-.5px;margin:0 0 26px}
+    .answers{display:grid;gap:11px}
+    .answer{width:100%;text-align:left;border:1px solid #3a3a3a;background:#141414;color:#e8e8e8;padding:17px 18px;font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s,background .2s}
+    .answer:hover:not(:disabled){border-color:var(--blue);background:#1a2030}
+    .answer:focus-visible,.action:focus-visible{outline:2px solid #80a8ff;outline-offset:3px}
+    .answer:disabled{cursor:default;opacity:1}
+    .answer.correct{border-color:#3b9b70;background:#14231d}
+    .answer.incorrect{border-color:var(--red);background:#271719}
+    .feedback{display:none;margin-top:20px;padding:15px 17px;border-left:2px solid var(--blue);background:#ffffff08;color:#bbb;font-size:13px;line-height:1.7}
+    .feedback.show{display:block}
+    .quiz-controls{display:flex;justify-content:space-between;align-items:center;margin-top:27px;gap:15px}
+    .action{border:0;background:var(--blue);color:white;padding:14px 21px;font:600 11px "DM Sans",sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+    .action:disabled{opacity:.35;cursor:not-allowed}
+    .quiet{color:#777;font-size:12px}
+    .result{display:none}
+    .result.show{display:block}
+    .result h2{font-size:clamp(32px,5vw,50px);letter-spacing:-2px;margin:0 0 14px}
+    .result p{color:#aaa;line-height:1.8}
+    .score{font-size:54px;color:var(--blue);font-weight:600;margin:20px 0}
+    .name-label{display:block;color:#aaa;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:28px 0 10px}
+    .name-input{width:100%;max-width:420px;padding:14px;background:#101010;border:1px solid #444;color:white;font:inherit;font-size:15px}
+    .certificate-note{font-size:12px;color:#777;margin-top:13px}
+    .review{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+    .review h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#aaa}
+    .review-item{padding:12px 0;border-bottom:1px solid #ffffff12;font-size:13px;line-height:1.6;color:#bbb}
+    .review-item strong{color:#f4f4f4}
+    footer{border-top:1px solid #ffffff12;padding:26px 7%;color:#666;font-size:11px;line-height:1.8;letter-spacing:.5px}
+    #print-certificate{display:none}
+    @media(max-width:600px){.topbar{padding:0 6%;height:66px}.brand{font-size:10px;letter-spacing:1px}.brand img{width:31px;height:31px}.back{font-size:10px}main{padding:65px 0 80px}.quiz-controls{align-items:flex-end}.action{padding:13px 15px}.quiz-shell{padding:22px 18px}}
+    @media print{
+      @page{size:landscape;margin:12mm}
+      body{background:white!important;color:#101010!important}
+      body>*{display:none!important}
+      #print-certificate{display:flex!important;min-height:175mm;align-items:center;justify-content:center;padding:12mm;background:#fff!important;color:#101010!important}
+      .cert-frame{width:100%;height:100%;border:3px solid #101010;padding:13mm;text-align:center;display:flex;flex-direction:column;justify-content:center;outline:1px solid #246bfd;outline-offset:-8px}
+      .cert-brand{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#555}
+      .cert-title{font-size:44px;letter-spacing:2px;margin:18px 0 5px}
+      .cert-title span{color:#e63946}
+      .cert-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:28px;margin:0 0 24px}
+      .cert-name{font-size:34px;font-weight:600;border-bottom:1px solid #888;padding:0 20px 8px;align-self:center;min-width:55%;margin:12px 0 18px}
+      .cert-copy{font-size:14px;color:#444;line-height:1.7;margin:0 auto;max-width:650px}
+      .cert-foot{display:flex;justify-content:space-between;margin-top:35px;font-size:10px;letter-spacing:1px;color:#555}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../"><img src="../relogo.png" alt=""><span>Unified ReSISTANCE</span></a>
+    <a class="back" href="../">← Back to the initiative</a>
+  </header>
+  <main>
+    <div class="eyebrow">A short awareness check · 5 questions</div>
+    <h1>How much do you know about <em>resistance?</em></h1>
+    <p class="intro">Five straightforward questions. Immediate explanations. Finish the quiz to receive your Certificate of AWAREness.</p>
+
+    <section class="quiz-shell" id="quiz" aria-live="polite">
+      <div id="question-view">
+        <div class="quiz-meta"><span id="question-count">Question 1 of 5</span><span id="progress-label">0% complete</span></div>
+        <div class="progress"><span id="progress-bar"></span></div>
+        <h2 class="question" id="question-text"></h2>
+        <div class="answers" id="answer-list"></div>
+        <div class="feedback" id="feedback" role="status"></div>
+        <div class="quiz-controls">
+          <span class="quiet" id="answer-hint">Choose one answer to continue.</span>
+          <button class="action" id="next-button" disabled>Next question →</button>
+        </div>
+      </div>
+      <div class="result" id="result-view">
+        <div class="eyebrow">Quiz complete</div>
+        <h2>Awareness starts with understanding.</h2>
+        <div class="score" id="score"></div>
+        <p id="result-message"></p>
+        <label class="name-label" for="certificate-name">Name for your certificate</label>
+        <input class="name-input" id="certificate-name" maxlength="70" autocomplete="name" placeholder="Enter your name">
+        <div class="quiz-controls">
+          <button class="action" id="print-button">Get my certificate ↗</button>
+          <button class="action" id="retry-button" style="background:#303030">Retake quiz</button>
+        </div>
+        <p class="certificate-note">Your name is used only to create the printable certificate in this browser. It is not submitted or stored by this website. Use your browser’s print option to save it as a PDF.</p>
+        <div class="review" id="review"><h3>What you learned</h3></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Unified ReSISTANCE · Science · Awareness · Action<br>
+    An independent educational initiative. Not affiliated with the United Nations or WHO.
+  </footer>
+
+  <section id="print-certificate" aria-hidden="true">
+    <div class="cert-frame">
+      <div class="cert-brand">Unified ReSISTANCE · Science · Awareness · Action</div>
+      <h2 class="cert-title">Certificate of <span>AWARE</span>ness</h2>
+      <p class="cert-sub">Presented to</p>
+      <div class="cert-name" id="cert-recipient">Participant</div>
+      <p class="cert-copy">For completing the Unified ReSISTANCE introductory quiz on antimicrobial resistance and taking a step towards understanding this global public-health challenge.</p>
+      <div class="cert-foot"><span>COMPLETION CERTIFICATE</span><span id="cert-date"></span></div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const questions = [
+        {q:"What does antimicrobial resistance mean?",a:["Microorganisms can survive medicines that would normally stop or kill them.","A person's body becomes immune to every medicine.","Medicines become stronger over time.","An infection disappears without treatment."],correct:0,why:"Resistance means microorganisms can survive medicines that would normally stop them or kill them."},
+        {q:"When we talk about antibiotic resistance, what becomes resistant?",a:["The human body","The bacteria","The antibiotic user","The immune system"],correct:1,why:"The bacteria can become resistant. A person's body does not become resistant to antibiotics."},
+        {q:"What can happen when an antibiotic kills susceptible bacteria but resistant bacteria survive?",a:["The resistant bacteria may multiply.","All bacteria permanently disappear.","The antibiotic changes into a vaccine.","The infection automatically becomes viral."],correct:0,why:"Surviving resistant bacteria can multiply, making resistant populations more common."},
+        {q:"Can antimicrobial-resistant microorganisms spread between people, animals and the environment?",a:["No, they stay where they first develop.","Only through international air travel.","Yes, through connected people, animals and environments.","Only inside hospitals."],correct:2,why:"Resistant microorganisms and resistance genes can spread through people, animals, food, water and shared environments."},
+        {q:"Do antibiotics work against viral infections such as the common cold?",a:["Yes, antibiotics kill viruses directly.","Yes, but only at night.","No, antibiotics target bacteria, not viruses.","They work only if taken with vitamins."],correct:2,why:"Antibiotics act against bacteria, not viruses. They are not a treatment for common viral infections such as colds."}
+      ];
+      let current=0,score=0,selected=false,answers=[];
+      const qText=document.getElementById("question-text"), answerList=document.getElementById("answer-list");
+      const feedback=document.getElementById("feedback"), next=document.getElementById("next-button");
+      const questionView=document.getElementById("question-view"), resultView=document.getElementById("result-view");
+      const render=()=>{
+        selected=false;
+        const item=questions[current];
+        document.getElementById("question-count").textContent="Question "+(current+1)+" of "+questions.length;
+        document.getElementById("progress-label").textContent=Math.round(current/questions.length*100)+"% complete";
+        document.getElementById("progress-bar").style.width=(current/questions.length*100)+"%";
+        qText.textContent=item.q;answerList.innerHTML="";feedback.textContent="";feedback.classList.remove("show");
+        next.disabled=true;next.textContent=current===questions.length-1?"See my result →":"Next question →";
+        item.a.forEach((label,index)=>{
+          const button=document.createElement("button");button.type="button";button.className="answer";button.textContent=String.fromCharCode(65+index)+".  "+label;
+          button.addEventListener("click",()=>choose(index));answerList.appendChild(button);
+        });
+      };
+      const choose=(index)=>{
+        if(selected)return;selected=true;
+        const item=questions[current],buttons=[...answerList.querySelectorAll("button")];
+        buttons.forEach((button,i)=>{button.disabled=true;if(i===item.correct)button.classList.add("correct");if(i===index&&i!==item.correct)button.classList.add("incorrect");});
+        const correct=index===item.correct;if(correct)score++;
+        answers.push({chosen:index,correct});
+        feedback.textContent=(correct?"That’s right. ":"Not quite. ")+item.why;feedback.classList.add("show");
+        document.getElementById("answer-hint").textContent=correct?"Correct answer.":"Correct answer: "+String.fromCharCode(65+item.correct)+".";
+        next.disabled=false;
+        document.getElementById("progress-label").textContent=Math.round((current+1)/questions.length*100)+"% complete";
+        document.getElementById("progress-bar").style.width=((current+1)/questions.length*100)+"%";
+      };
+      const finish=()=>{
+        questionView.style.display="none";resultView.classList.add("show");
+        document.getElementById("score").textContent=score+" / "+questions.length;
+        document.getElementById("result-message").textContent=score===5?"Excellent. You answered all five correctly. Keep sharing accurate information about antimicrobial resistance.":score>=3?"You have a good starting understanding. Review the explanations below to strengthen it.":"This is a starting point. Read the explanations below, revisit the science page, and try again.";
+        const review=document.getElementById("review");
+        questions.forEach((item,i)=>{
+          const row=document.createElement("div");row.className="review-item";
+          row.innerHTML="<strong>"+(i+1)+". "+(answers[i].correct?"Correct":"Review")+"</strong> — "+item.why;
+          review.appendChild(row);
+        });
+        document.getElementById("progress-label").textContent="100% complete";
+      };
+      next.addEventListener("click",()=>{if(!selected)return;if(current<questions.length-1){current++;render();}else finish();});
+      document.getElementById("retry-button").addEventListener("click",()=>{current=0;score=0;answers=[];reviewReset();resultView.classList.remove("show");questionView.style.display="block";document.getElementById("answer-hint").textContent="Choose one answer to continue.";render();});
+      function reviewReset(){document.getElementById("review").innerHTML="<h3>What you learned</h3>";document.getElementById("certificate-name").value="";}
+      document.getElementById("print-button").addEventListener("click",()=>{
+        const name=document.getElementById("certificate-name").value.trim();
+        if(!name){document.getElementById("certificate-name").focus();document.getElementById("certificate-name").setCustomValidity("Enter a name for your certificate.");document.getElementById("certificate-name").reportValidity();document.getElementById("certificate-name").setCustomValidity("");return;}
+        document.getElementById("cert-recipient").textContent=name;
+        document.getElementById("cert-date").textContent=new Intl.DateTimeFormat(undefined,{year:"numeric",month:"long",day:"numeric"}).format(new Date());
+        window.print();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
