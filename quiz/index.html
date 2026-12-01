@@ -13,7 +13,10 @@
   <style>
     :root{color-scheme:dark;--bg:#101010;--panel:#171717;--white:#f4f4f4;--muted:#969696;--blue:#246bfd;--red:#e63946;--line:#303030}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",Arial,sans-serif;min-height:100vh}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",Arial,sans-serif;min-height:100vh;position:relative;isolation:isolate}
+    .page-video-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#080b10}
+    .page-video-bg video{width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(.72) contrast(1.08)}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,rgba(7,9,13,.88),rgba(8,10,15,.76) 52%,rgba(5,7,11,.88)),linear-gradient(0deg,rgba(8,8,10,.72),rgba(8,8,10,.3))}
     a{color:inherit;text-decoration:none}
     .topbar{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
     .brand{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:2px;text-transform:uppercase}
@@ -25,7 +28,7 @@
     h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-3px;margin:0;max-width:780px}
     h1 em{font-family:"Cormorant Garamond",serif;color:var(--red);font-weight:600}
     .intro{max-width:610px;color:#aaa;line-height:1.8;font-size:15px;margin:24px 0 42px}
-    .quiz-shell{border:1px solid var(--line);background:linear-gradient(145deg,#191919,#121212);padding:clamp(22px,5vw,42px);min-height:310px}
+    .quiz-shell{border:1px solid #ffffff2b;background:rgba(15,17,21,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:clamp(22px,5vw,42px);min-height:310px;box-shadow:0 24px 80px #00000038}
     .quiz-meta{display:flex;justify-content:space-between;align-items:center;color:#888;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
     .progress{height:2px;background:#333;margin-bottom:35px;overflow:hidden}
     .progress span{height:100%;width:0;background:var(--blue);display:block;transition:width .3s ease}
@@ -58,6 +61,7 @@
     footer{border-top:1px solid #ffffff12;padding:26px 7%;color:#666;font-size:11px;line-height:1.8;letter-spacing:.5px}
     #print-certificate{display:none}
     @media(max-width:600px){.topbar{padding:0 6%;height:66px}.brand{font-size:10px;letter-spacing:1px}.brand img{width:31px;height:31px}.back{font-size:10px}main{padding:65px 0 80px}.quiz-controls{align-items:flex-end}.action{padding:13px 15px}.quiz-shell{padding:22px 18px}}
+    @media(prefers-reduced-motion:reduce){.page-video-bg video{display:none}}
     @media print{
       @page{size:landscape;margin:12mm}
       body{background:white!important;color:#101010!important}
@@ -75,6 +79,11 @@
   </style>
 </head>
 <body>
+  <div class="page-video-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata" tabindex="-1" poster="../relogo.png">
+      <source src="https://videos.pexels.com/video-files/8739082/8739082-uhd_1920_1440_18fps.mp4" type="video/mp4">
+    </video>
+  </div>
   <header class="topbar">
     <a class="brand" href="../"><img src="../relogo.png" alt=""><span>Unified ReSISTANCE</span></a>
     <a class="back" href="../">← Back to the initiative</a>
