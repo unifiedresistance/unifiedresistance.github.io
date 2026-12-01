@@ -884,54 +884,110 @@
       margin-bottom: 24px;
     }
 
-    .mechanism-list {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 30px;
+    .mechanism-book {
+      margin-top: 34px;
+      border-top: 1px solid rgba(255,255,255,.18);
+      border-bottom: 1px solid rgba(255,255,255,.18);
     }
 
-    .mechanism-item {
-      padding: 18px 4px;
-      border: 0;
-      border-top: 1px solid rgba(255,255,255,.20);
+    .book-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+
+    .book-page-count {
+      color: #8fb0ff;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .book-page-count span { color: #777; }
+
+    .book-controls { display: flex; gap: 8px; }
+
+    .book-arrow {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.22);
       background: transparent;
-      color: #999;
-      text-align: left;
-      font-size: 13px;
-      line-height: 1.5;
+      color: #f4f4f4;
+      font-size: 19px;
       cursor: pointer;
-      transition: color .25s ease, border-color .25s ease;
+      transition: background .2s ease, border-color .2s ease, opacity .2s ease;
     }
 
-    .mechanism-item strong {
+    .book-arrow:hover:not(:disabled) {
+      background: #246bfd;
+      border-color: #246bfd;
+    }
+
+    .book-arrow:disabled { opacity: .3; cursor: default; }
+
+    .mechanism-pages {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      outline-offset: 5px;
+    }
+
+    .mechanism-pages::-webkit-scrollbar { display: none; }
+
+    .mechanism-page {
+      flex: 0 0 100%;
+      min-height: 270px;
+      padding: 36px 7% 48px 0;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .mechanism-page .page-index {
+      color: #E63946;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-bottom: 22px;
+    }
+
+    .mechanism-page h4 {
+      color: #f4f4f4;
+      font-size: clamp(30px, 4vw, 48px);
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+    }
+
+    .mechanism-page p {
+      max-width: 720px;
+      margin-top: 20px;
+      color: #bbb;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .book-progress {
+      height: 2px;
+      background: rgba(255,255,255,.12);
+    }
+
+    .book-progress span {
       display: block;
-      color: #f4f4f4;
-      font-size: 14px;
-      margin-bottom: 0;
+      width: 25%;
+      height: 100%;
+      background: #246bfd;
+      transition: width .25s ease;
     }
 
-    .mechanism-item:hover,
-    .mechanism-item.is-active {
-      color: #f4f4f4;
-      border-top-color: #246bfd;
-    }
-
-    .mechanism-item.is-active strong { color: #8fb0ff; }
-
-    .mechanism-detail {
-      margin-top: 28px;
-      padding: 0 0 0 22px;
-      border-left: 2px solid #246bfd;
-      background: transparent;
-    }
-
-    .mechanism-detail strong { color: #f4f4f4; }
-    .mechanism-detail p {
-      margin-top: 8px;
-      color: #bcbcbc;
-      font-size: 13px;
-      line-height: 1.8;
+    .mechanism-source {
+      display: inline-block;
+      margin-top: 24px;
+      color: #8fb0ff;
+      font-size: 11px;
+      text-underline-offset: 4px;
     }
 
     .science-takeaway {
@@ -1387,17 +1443,39 @@
             Having a resistance trait is one part of the story. The trait can protect bacteria
             in different ways, depending on the antibiotic and the organism.
           </p>
-          <div class="mechanism-list" role="group" aria-label="Select a bacterial resistance mechanism">
-            <button class="mechanism-item is-active" type="button" aria-pressed="true" data-mechanism="inactivation"><strong>01</strong>Drug inactivation</button>
-            <button class="mechanism-item" type="button" aria-pressed="false" data-mechanism="target"><strong>02</strong>Target alteration</button>
-            <button class="mechanism-item" type="button" aria-pressed="false" data-mechanism="entry"><strong>03</strong>Reduced entry</button>
-            <button class="mechanism-item" type="button" aria-pressed="false" data-mechanism="efflux"><strong>04</strong>Drug efflux</button>
+          <div class="mechanism-book" aria-label="Four pages explaining bacterial resistance mechanisms">
+            <div class="book-topline">
+              <span class="book-page-count" id="book-page-count">01 <span>/ 04</span></span>
+              <div class="book-controls">
+                <button type="button" class="book-arrow" id="book-prev" aria-label="Previous mechanism" disabled>←</button>
+                <button type="button" class="book-arrow" id="book-next" aria-label="Next mechanism">→</button>
+              </div>
+            </div>
+            <div class="mechanism-pages" id="mechanism-pages" tabindex="0" aria-label="Swipe or use arrow keys to turn pages">
+              <article class="mechanism-page">
+                <span class="page-index">01 / 04</span>
+                <h4>Drug inactivation</h4>
+                <p>Some bacteria produce enzymes that chemically break down or modify an antibiotic. For example, beta-lactamases can inactivate many beta-lactam antibiotics by breaking a key chemical bond.</p>
+              </article>
+              <article class="mechanism-page">
+                <span class="page-index">02 / 04</span>
+                <h4>Target alteration</h4>
+                <p>Antibiotics act by binding to particular bacterial structures or molecules. Changes to those targets can make it harder for the medicine to bind and work effectively.</p>
+              </article>
+              <article class="mechanism-page">
+                <span class="page-index">03 / 04</span>
+                <h4>Reduced entry</h4>
+                <p>Changes in the bacterial cell envelope can reduce how much antibiotic enters the cell. The drug may then be unable to reach its target at an effective concentration.</p>
+              </article>
+              <article class="mechanism-page">
+                <span class="page-index">04 / 04</span>
+                <h4>Drug efflux</h4>
+                <p>Some bacteria have protein pumps that move antibiotics out of the cell. This can lower the amount of drug inside the bacterium and reduce its effect.</p>
+              </article>
+            </div>
+            <div class="book-progress" aria-hidden="true"><span id="book-progress-fill"></span></div>
           </div>
-          <div class="mechanism-detail" id="mechanism-detail" aria-live="polite">
-            <strong>Drug inactivation</strong>
-            <p>Some bacteria produce enzymes that chemically break down or modify an antibiotic. For example, beta-lactamases can inactivate many beta-lactam antibiotics by breaking a key chemical bond.</p>
-          </div>
-          <a href="https://www.nature.com/articles/s41579-022-00820-y" target="_blank" rel="noopener noreferrer">Peer-reviewed review: molecular mechanisms of antibiotic resistance ↗</a>
+          <a class="mechanism-source" href="https://www.nature.com/articles/s41579-022-00820-y" target="_blank" rel="noopener noreferrer">Peer-reviewed review: molecular mechanisms of antibiotic resistance ↗</a>
         </div>
 
         <div class="science-takeaway">
@@ -1519,40 +1597,38 @@
         });
       });
 
-      const mechanismExplanations = {
-        inactivation: {
-          title: "Drug inactivation",
-          text: "Some bacteria produce enzymes that chemically break down or modify an antibiotic. For example, beta-lactamases can inactivate many beta-lactam antibiotics by breaking a key chemical bond."
-        },
-        target: {
-          title: "Target alteration",
-          text: "An antibiotic works by binding to a particular bacterial structure or molecule. Genetic changes can alter that target, making it harder for the drug to bind effectively."
-        },
-        entry: {
-          title: "Reduced entry",
-          text: "Some bacteria change the channels or other features in their cell envelope. Less antibiotic enters the cell, so the drug may not reach an effective concentration at its target."
-        },
-        efflux: {
-          title: "Drug efflux",
-          text: "Efflux pumps are proteins that move substances out of bacterial cells. Some pumps can export antibiotics, lowering the amount of drug that remains inside the cell."
-        }
-      };
+      // Swipeable, page-by-page mechanism book.
+      const mechanismPages = document.querySelector("#mechanism-pages");
+      const bookPageCount = document.querySelector("#book-page-count");
+      const bookProgress = document.querySelector("#book-progress-fill");
+      const bookPrev = document.querySelector("#book-prev");
+      const bookNext = document.querySelector("#book-next");
 
-      const mechanismDetail = document.querySelector("#mechanism-detail");
-      document.querySelectorAll("[data-mechanism]").forEach(button => {
-        button.addEventListener("click", () => {
-          const item = mechanismExplanations[button.dataset.mechanism];
-          if (!item || !mechanismDetail) return;
-          document.querySelectorAll("[data-mechanism]").forEach(other => {
-            const active = other === button;
-            other.classList.toggle("is-active", active);
-            other.setAttribute("aria-pressed", String(active));
-          });
-          mechanismDetail.innerHTML = "<strong></strong><p></p>";
-          mechanismDetail.querySelector("strong").textContent = item.title;
-          mechanismDetail.querySelector("p").textContent = item.text;
+      if (mechanismPages) {
+        const pages = Array.from(mechanismPages.querySelectorAll(".mechanism-page"));
+        let currentPage = 0;
+        const updateBook = () => {
+          const pageWidth = mechanismPages.clientWidth || 1;
+          currentPage = Math.max(0, Math.min(pages.length - 1, Math.round(mechanismPages.scrollLeft / pageWidth)));
+          if (bookPageCount) bookPageCount.innerHTML = String(currentPage + 1).padStart(2, "0") + " <span>/ 04</span>";
+          if (bookProgress) bookProgress.style.width = ((currentPage + 1) / pages.length * 100) + "%";
+          if (bookPrev) bookPrev.disabled = currentPage === 0;
+          if (bookNext) bookNext.disabled = currentPage === pages.length - 1;
+        };
+        const goToPage = (index) => {
+          const nextPage = Math.max(0, Math.min(pages.length - 1, index));
+          mechanismPages.scrollTo({ left: nextPage * mechanismPages.clientWidth, behavior: "smooth" });
+        };
+        if (bookPrev) bookPrev.addEventListener("click", () => goToPage(currentPage - 1));
+        if (bookNext) bookNext.addEventListener("click", () => goToPage(currentPage + 1));
+        mechanismPages.addEventListener("scroll", updateBook, { passive: true });
+        mechanismPages.addEventListener("keydown", event => {
+          if (event.key === "ArrowRight") goToPage(currentPage + 1);
+          if (event.key === "ArrowLeft") goToPage(currentPage - 1);
         });
-      });
+        window.addEventListener("resize", updateBook);
+        updateBook();
+      }
 
       // One-question knowledge check with immediate explanatory feedback.
       const quizFeedback = document.querySelector("#science-quiz-feedback");
