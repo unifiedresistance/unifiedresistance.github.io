@@ -903,28 +903,114 @@
       background: #101010;
     }
 
-    .book-animation-bg iframe {
+    .mechanism-visual {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
       opacity: 0;
-      filter: saturate(.78);
-      transform: scale(1.02);
-      transition: opacity .85s ease;
-      pointer-events: none;
+      overflow: hidden;
+      transition: opacity .8s ease;
+      background:
+        radial-gradient(ellipse at 72% 48%, rgba(36,107,253,.13), transparent 48%),
+        linear-gradient(135deg, rgba(255,255,255,.025), transparent 65%);
     }
 
-    .book-animation-bg iframe.is-active { opacity: .3; }
+    .mechanism-visual.is-active { opacity: 1; }
+
+    .visual-molecule {
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #E63946;
+      box-shadow: 0 0 22px rgba(230,57,70,.55);
+    }
+
+    .visual-inactivation .molecule-a { top: 38%; left: 65%; animation: enzymeDrug 4s ease-in-out infinite; }
+    .visual-inactivation .molecule-b { top: 54%; left: 74%; width: 11px; height: 11px; animation: enzymeDrug 4s ease-in-out 1s infinite; }
+    .visual-enzyme {
+      position: absolute; top: 35%; left: 78%; width: 68px; height: 58px;
+      border: 2px solid rgba(143,176,255,.8); border-radius: 42% 58% 55% 45%;
+      background: rgba(36,107,253,.18); box-shadow: 0 0 30px rgba(36,107,253,.12);
+    }
+    .visual-product {
+      position: absolute; top: 62%; left: 84%; width: 9px; height: 9px;
+      border-radius: 2px; background: #999; opacity: .25; animation: productFade 4s ease-in-out infinite;
+    }
+
+    .visual-target .molecule-a { top: 44%; left: 62%; animation: targetApproach 3.8s ease-in-out infinite; }
+    .visual-target .molecule-b { top: 59%; left: 69%; width: 12px; height: 12px; animation: targetApproach 3.8s ease-in-out 1s infinite; }
+    .visual-target-shape {
+      position: absolute; top: 38%; left: 79%; width: 78px; height: 68px;
+      border: 2px solid rgba(143,176,255,.85); border-radius: 50% 38% 48% 32%;
+      background: rgba(36,107,253,.17); transform: rotate(22deg);
+    }
+    .visual-target-shape::after {
+      content: ""; position: absolute; top: 16px; left: -7px; width: 20px; height: 20px;
+      border: 2px solid #8fb0ff; border-radius: 35% 65% 40% 60%; background: #101010;
+    }
+
+    .visual-membrane {
+      position: absolute; top: 22%; left: 76%; width: 4px; height: 58%;
+      background: repeating-linear-gradient(to bottom, rgba(143,176,255,.85) 0 7px, transparent 7px 14px);
+      box-shadow: 12px 0 rgba(143,176,255,.25);
+    }
+    .visual-entry .molecule-a { top: 38%; left: 62%; animation: blockedEntry 3.2s ease-in-out infinite; }
+    .visual-entry .molecule-b { top: 59%; left: 67%; width: 12px; height: 12px; animation: blockedEntry 3.2s ease-in-out 1.2s infinite; }
+    .visual-porin {
+      position: absolute; top: 43%; left: 74%; width: 13px; height: 48px;
+      border: 2px solid #8fb0ff; border-radius: 8px; background: #101010;
+      box-shadow: 0 0 18px rgba(36,107,253,.35);
+    }
+
+    .visual-efflux .visual-membrane { left: 78%; }
+    .visual-efflux .molecule-a { top: 49%; left: 84%; animation: pumpOut 3.4s ease-in-out infinite; }
+    .visual-efflux .molecule-b { top: 62%; left: 89%; width: 12px; height: 12px; animation: pumpOut 3.4s ease-in-out 1.1s infinite; }
+    .visual-pump {
+      position: absolute; top: 40%; left: 75%; width: 27px; height: 66px;
+      border: 2px solid #8fb0ff; border-radius: 12px; background: rgba(36,107,253,.28);
+      box-shadow: 0 0 24px rgba(36,107,253,.25);
+    }
+
+    .visual-caption {
+      position: absolute; right: 5%; bottom: 15%; color: rgba(143,176,255,.62);
+      font-size: 9px; letter-spacing: 2px; white-space: nowrap;
+    }
+
+    @keyframes enzymeDrug {
+      0%,100% { transform: translate(0,0) scale(1); opacity: .95; }
+      48% { transform: translate(42px,8px) scale(.7); opacity: .55; }
+      65% { transform: translate(48px,14px) scale(.35); opacity: .18; }
+    }
+    @keyframes productFade {
+      0%,35% { opacity: 0; transform: scale(.5); }
+      65%,100% { opacity: .8; transform: translate(18px,12px) scale(1); }
+    }
+    @keyframes targetApproach {
+      0%,100% { transform: translateX(0); opacity: .95; }
+      45%,60% { transform: translateX(28px); opacity: .75; }
+      70% { transform: translateX(12px); opacity: .95; }
+    }
+    @keyframes blockedEntry {
+      0%,100% { transform: translateX(0); }
+      48%,70% { transform: translateX(28px); }
+    }
+    @keyframes pumpOut {
+      0%,100% { transform: translateX(0); }
+      55% { transform: translateX(-30px); }
+    }
 
     .book-animation-bg::after {
       content: "";
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(16,16,16,.86), rgba(16,16,16,.64)),
-        linear-gradient(0deg, rgba(16,16,16,.72), rgba(16,16,16,.38));
+        linear-gradient(90deg, rgba(16,16,16,.94) 0%, rgba(16,16,16,.78) 48%, rgba(16,16,16,.32) 100%),
+        linear-gradient(0deg, rgba(16,16,16,.65), transparent 60%);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .visual-molecule, .visual-product { animation: none !important; }
     }
 
     .book-topline {
@@ -1501,8 +1587,26 @@
           </p>
           <div class="mechanism-book" aria-label="Four pages explaining bacterial resistance mechanisms">
             <div class="book-animation-bg" aria-hidden="true">
-              <iframe id="book-animation-a" title="" tabindex="-1" loading="eager" allow="autoplay"></iframe>
-              <iframe id="book-animation-b" title="" tabindex="-1" loading="eager" allow="autoplay"></iframe>
+              <div class="mechanism-visual visual-inactivation">
+                <span class="visual-molecule molecule-a"></span><span class="visual-molecule molecule-b"></span>
+                <span class="visual-enzyme"></span><span class="visual-product"></span>
+                <span class="visual-caption">ANTIBIOTIC → INACTIVATED</span>
+              </div>
+              <div class="mechanism-visual visual-target">
+                <span class="visual-molecule molecule-a"></span><span class="visual-molecule molecule-b"></span>
+                <span class="visual-target-shape"></span>
+                <span class="visual-caption">ALTERED TARGET · BINDING REDUCED</span>
+              </div>
+              <div class="mechanism-visual visual-entry">
+                <span class="visual-molecule molecule-a"></span><span class="visual-molecule molecule-b"></span>
+                <span class="visual-membrane"></span><span class="visual-porin"></span>
+                <span class="visual-caption">REDUCED ANTIBIOTIC ENTRY</span>
+              </div>
+              <div class="mechanism-visual visual-efflux">
+                <span class="visual-molecule molecule-a"></span><span class="visual-molecule molecule-b"></span>
+                <span class="visual-membrane"></span><span class="visual-pump"></span>
+                <span class="visual-caption">EFFLUX · DRUG MOVED OUT</span>
+              </div>
             </div>
             <div class="book-topline">
               <span class="book-page-count" id="book-page-count">01 <span>/ 04</span></span>
@@ -1668,52 +1772,16 @@
       if (mechanismPages) {
         const pages = Array.from(mechanismPages.querySelectorAll(".mechanism-page"));
         let currentPage = 0;
-        const animationUrls = [
-          "https://cwoer.ccbcmd.edu/science/microbiology/lecture/unit2/control/enzyme_inactivate_fl.html",
-          "https://cwoer.ccbcmd.edu/science/microbiology/lecture/unit2/control/alter_target_fl.html",
-          "https://cwoer.ccbcmd.edu/science/microbiology/lecture/unit2/control/alter_porin_fl.html",
-          "https://cwoer.ccbcmd.edu/science/microbiology/lecture/unit2/control/alter_pumpout_fl.html"
-        ];
-        const animationFrames = [
-          document.querySelector("#book-animation-a"),
-          document.querySelector("#book-animation-b")
-        ];
-        let activeAnimationFrame = 0;
-        let requestedAnimationPage = 0;
-
-        const showBookAnimation = (pageIndex) => {
-          if (!animationFrames.every(Boolean) || pageIndex === requestedAnimationPage && animationFrames[activeAnimationFrame].classList.contains("is-active")) return;
-          requestedAnimationPage = pageIndex;
-          const nextFrameIndex = 1 - activeAnimationFrame;
-          const nextFrame = animationFrames[nextFrameIndex];
-          const oldFrame = animationFrames[activeAnimationFrame];
-          nextFrame.classList.remove("is-active");
-          nextFrame.title = pages[pageIndex].querySelector("h4")?.textContent || "Resistance mechanism animation";
-          nextFrame.onload = () => {
-            nextFrame.classList.add("is-active");
-            oldFrame.classList.remove("is-active");
-            activeAnimationFrame = nextFrameIndex;
-          };
-          nextFrame.src = animationUrls[pageIndex];
-          window.setTimeout(() => {
-            if (nextFrame.contentWindow && nextFrame.src === animationUrls[pageIndex]) {
-              nextFrame.classList.add("is-active");
-              oldFrame.classList.remove("is-active");
-              activeAnimationFrame = nextFrameIndex;
-            }
-          }, 1400);
+        const mechanismVisuals = Array.from(document.querySelectorAll(".mechanism-visual"));
+        const showMechanismVisual = (pageIndex) => {
+          mechanismVisuals.forEach((visual, index) => visual.classList.toggle("is-active", index === pageIndex));
         };
-
-        if (animationFrames[0]) {
-          animationFrames[0].title = "Drug inactivation animation";
-          animationFrames[0].src = animationUrls[0];
-          animationFrames[0].addEventListener("load", () => animationFrames[0].classList.add("is-active"), { once: true });
-        }
+        showMechanismVisual(0);
 
         const updateBook = () => {
           const pageWidth = mechanismPages.clientWidth || 1;
           currentPage = Math.max(0, Math.min(pages.length - 1, Math.round(mechanismPages.scrollLeft / pageWidth)));
-          if (currentPage !== requestedAnimationPage) showBookAnimation(currentPage);
+          showMechanismVisual(currentPage);
           if (bookPageCount) bookPageCount.innerHTML = String(currentPage + 1).padStart(2, "0") + " <span>/ 04</span>";
           if (bookProgress) bookProgress.style.width = ((currentPage + 1) / pages.length * 100) + "%";
           if (bookPrev) bookPrev.disabled = currentPage === 0;
