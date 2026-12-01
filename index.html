@@ -840,7 +840,7 @@
           Array.from(phrase).forEach((character, index) => {
             const span = document.createElement("span");
             span.className = "letter";
-            span.textContent = character === " " ? "\\u00a0" : character;
+            span.textContent = character === " " ? "\u00a0" : character;
             span.style.setProperty("--letter-delay", (index * 42) + "ms");
             resistanceLetters.appendChild(span);
           });
