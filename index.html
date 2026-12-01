@@ -374,5 +374,30 @@
     An independent educational initiative. Not affiliated with the United Nations or WHO.<br>
     Science · Awareness · Action
   </footer>
+
+  <script>
+    const hero = document.querySelector(".hero");
+
+    if (hero && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let ticking = false;
+
+      function updateHeroFade() {
+        const fadeDistance = window.innerHeight * 0.8;
+        const progress = Math.min(window.scrollY / fadeDistance, 1);
+        hero.style.opacity = 1 - progress;
+        ticking = false;
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeroFade);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      updateHeroFade();
+    }
+  </script>
+
 </body>
 </html>
