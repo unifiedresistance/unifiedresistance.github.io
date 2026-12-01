@@ -55,8 +55,17 @@
       text-transform: uppercase;
     }
 
+    .hero-stage {
+      height: 170vh;
+      position: relative;
+      z-index: 0;
+    }
+
     .hero {
+      height: 100vh;
       min-height: 100vh;
+      position: sticky;
+      top: 0;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -217,7 +226,15 @@
       letter-spacing: 4px;
     }
 
+    .content-wrap {
+      position: relative;
+      z-index: 2;
+      margin-top: -100vh;
+      background: #101010;
+    }
+
     .section {
+      position: relative;
       min-height: 75vh;
       padding: 130px 12%;
       display: flex;
@@ -306,6 +323,7 @@
   </nav>
 
   <main>
+    <div class="hero-stage">
     <section class="hero">
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
         <source src="854225-hd_1920_1080_30fps.mp4" type="video/mp4">
@@ -335,7 +353,9 @@
 
       <div class="scroll">SCROLL TO EXPLORE ↓</div>
     </section>
+    </div>
 
+    <div class="content-wrap">
     <section class="section" id="science">
       <div class="section-label">01 — The challenge</div>
       <h2>What happens when medicines stop working?</h2>
@@ -367,6 +387,7 @@
         education, research-based information and public awareness.
       </p>
     </section>
+    </div>
   </main>
 
   <footer>
@@ -375,29 +396,7 @@
     Science · Awareness · Action
   </footer>
 
-  <script>
-    const hero = document.querySelector(".hero");
 
-    if (hero && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      let ticking = false;
-
-      function updateHeroFade() {
-        const fadeDistance = window.innerHeight * 0.8;
-        const progress = Math.min(window.scrollY / fadeDistance, 1);
-        hero.style.opacity = 1 - progress;
-        ticking = false;
-      }
-
-      window.addEventListener("scroll", () => {
-        if (!ticking) {
-          window.requestAnimationFrame(updateHeroFade);
-          ticking = true;
-        }
-      }, { passive: true });
-
-      updateHeroFade();
-    }
-  </script>
 
 </body>
 </html>
