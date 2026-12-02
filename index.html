@@ -2254,10 +2254,14 @@
           });
           if ("IntersectionObserver" in window) {
             const statementObserver = new IntersectionObserver(entries => {
-              if (entries.some(entry => entry.isIntersecting)) {
-                resistanceLetters.classList.add("is-revealing");
-                statementObserver.disconnect();
-              }
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  resistanceLetters.classList.remove("is-revealing");
+                  requestAnimationFrame(() => resistanceLetters.classList.add("is-revealing"));
+                } else {
+                  resistanceLetters.classList.remove("is-revealing");
+                }
+              });
             }, { threshold: 0.35 });
             statementObserver.observe(resistanceLetters);
           } else {
@@ -2284,10 +2288,14 @@
           const scienceHeading = scienceResistanceWord.closest("h2");
           if ("IntersectionObserver" in window) {
             const scienceHeadingObserver = new IntersectionObserver(entries => {
-              if (entries.some(entry => entry.isIntersecting)) {
-                scienceResistanceWord.classList.add("is-revealing");
-                scienceHeadingObserver.disconnect();
-              }
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  scienceResistanceWord.classList.remove("is-revealing");
+                  requestAnimationFrame(() => scienceResistanceWord.classList.add("is-revealing"));
+                } else {
+                  scienceResistanceWord.classList.remove("is-revealing");
+                }
+              });
             }, { threshold: 0.35 });
             scienceHeadingObserver.observe(scienceHeading);
           } else {
@@ -2313,10 +2321,14 @@
 
           if ("IntersectionObserver" in window) {
             const takeawayObserver = new IntersectionObserver(entries => {
-              if (entries.some(entry => entry.isIntersecting)) {
-                takeawayHeading.classList.add("is-revealing");
-                takeawayObserver.disconnect();
-              }
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  takeawayHeading.classList.remove("is-revealing");
+                  requestAnimationFrame(() => takeawayHeading.classList.add("is-revealing"));
+                } else {
+                  takeawayHeading.classList.remove("is-revealing");
+                }
+              });
             }, { threshold: 0.35 });
             takeawayObserver.observe(takeawayHeading);
           } else {
