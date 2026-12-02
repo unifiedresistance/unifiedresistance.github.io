@@ -1576,6 +1576,76 @@
       .sdg-card:hover { transform: none; }
     }
 
+    /* ECG divider: a restrained heartbeat separates the SDG chapter from the footer. */
+    .heartbeat-divider {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 112px;
+      padding: 24px 8%;
+      overflow: hidden;
+      background: #101010;
+      isolation: isolate;
+    }
+
+    .heartbeat-divider::before,
+    .heartbeat-divider::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(244,244,244,.10) 18%, rgba(244,244,244,.10) 82%, transparent);
+      z-index: -1;
+    }
+
+    .heartbeat-divider svg {
+      display: block;
+      width: min(100%, 1120px);
+      height: 64px;
+      overflow: visible;
+    }
+
+    .heartbeat-track,
+    .heartbeat-pulse {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .heartbeat-track {
+      stroke: rgba(244,244,244,.38);
+      stroke-width: 1.5;
+    }
+
+    .heartbeat-pulse {
+      stroke: #E63946;
+      stroke-width: 2;
+      filter: drop-shadow(0 0 5px rgba(230,57,70,.55));
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
+    .heartbeat-divider.is-visible .heartbeat-pulse {
+      animation: heartbeatDraw 1.8s cubic-bezier(.2,.7,.2,1) .12s forwards;
+    }
+
+    @keyframes heartbeatDraw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .heartbeat-divider { min-height: 88px; padding: 18px 6%; }
+      .heartbeat-divider svg { height: 48px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heartbeat-pulse { stroke-dashoffset: 0; }
+      .heartbeat-divider.is-visible .heartbeat-pulse { animation: none; }
+    }
+
     footer {
       padding: 45px 8%;
       border-top: 1px solid #292929;
@@ -2045,6 +2115,13 @@
     </section>
   </main>
 
+  <div class="heartbeat-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 100" preserveAspectRatio="none" role="presentation">
+      <path class="heartbeat-track" d="M0 50 H430 L466 50 L486 27 L507 77 L532 9 L557 50 H1200" />
+      <path class="heartbeat-pulse" pathLength="1" d="M0 50 H430 L466 50 L486 27 L507 77 L532 9 L557 50 H1200" />
+    </svg>
+  </div>
+
   <footer>
     <p class="footer-quote">AWARENESS IS <span>ReSISTANCE</span></p>
     <span class="footer-credit">— Syed Mohammed Ali (Founder, Unified ReSISTANCE)</span>
@@ -2059,6 +2136,23 @@
     (() => {
       const hero = document.querySelector(".hero");
       const crisisHeading = document.querySelector(".crisis-heading");
+
+      // Draw the ECG divider when the SDG chapter approaches the footer.
+      const heartbeatDivider = document.querySelector(".heartbeat-divider");
+      if (heartbeatDivider) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            !("IntersectionObserver" in window)) {
+          heartbeatDivider.classList.add("is-visible");
+        } else {
+          const heartbeatObserver = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+              heartbeatDivider.classList.add("is-visible");
+              heartbeatObserver.disconnect();
+            }
+          }, { threshold: 0.35 });
+          heartbeatObserver.observe(heartbeatDivider);
+        }
+      }
 
       // Scroll-linked hero exit: darken the Earth footage, lift the copy,
       // and draw a blue bridge into the first science section.
