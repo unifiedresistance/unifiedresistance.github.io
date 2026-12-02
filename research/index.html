@@ -14,7 +14,7 @@
 <div class="notice">This is an independent educational initiative, not a clinical study and not affiliated with the United Nations or WHO. The survey is for public awareness research, not medical advice. Technical service providers may process limited connection data; the project does not use it to identify participants.</div></main>
 <footer>Unified ReSISTANCE · Science · Awareness · Action<br>An independent educational initiative. Not affiliated with the United Nations or WHO.</footer>
 <script>
-const APPS_SCRIPT_URL="PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+const APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbzbJETwFu9Bf6mLeZt_32_TA4mU1QAGAMYd74jM29F62PcBGVbatORRjDhpqrVjnSTowA/exec";
 const surveyLink=document.getElementById("survey-link"),countNode=document.getElementById("submission-count"),statusNode=document.getElementById("counter-status");
 if(APPS_SCRIPT_URL.startsWith("https://script.google.com/")){surveyLink.href=APPS_SCRIPT_URL;surveyLink.textContent="Take the AMR survey →";surveyLink.removeAttribute("aria-disabled");window.receiveSubmissionCount=data=>{if(data&&Number.isFinite(Number(data.count))){countNode.textContent=Number(data.count).toLocaleString("en-IN");statusNode.textContent="Updated from completed responses."}else statusNode.textContent="Count is temporarily unavailable."};const request=document.createElement("script");request.src=APPS_SCRIPT_URL+"?action=count&callback=receiveSubmissionCount";request.onerror=()=>statusNode.textContent="Count is temporarily unavailable.";document.body.appendChild(request)}
 </script></body></html>
