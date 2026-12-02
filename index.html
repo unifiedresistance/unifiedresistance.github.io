@@ -574,6 +574,26 @@
       background: #101010;
     }
 
+    /* Scroll-triggered bridge from 01 — The challenge into 02 — A connected world. */
+    .resistance-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(90deg, #246bfd 0%, #8b9bbd 52%, #E63946 100%);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 1.15s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .resistance-section.is-visible::before {
+      transform: scaleX(1);
+    }
+
     .resistance-video-panel {
       position: absolute;
       inset: 0;
