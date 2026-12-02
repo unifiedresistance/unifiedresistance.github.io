@@ -743,7 +743,48 @@
       }
     }
 
-    /* Cinematic scale-shift: global networks become a microscopic lens. */
+    /* Two scroll-linked lines meet at the centre between Chapters 2 and 3. */
+    .chapter-bridge {
+      --chapter-bridge-progress: 0;
+      position: relative;
+      z-index: 5;
+      height: 2px;
+      margin: 0;
+      overflow: hidden;
+      background: rgba(244,244,244,.08);
+      pointer-events: none;
+    }
+
+    .chapter-bridge::before,
+    .chapter-bridge::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 2px;
+      background: linear-gradient(90deg, #246bfd, #8b9bbd);
+      transform: scaleX(var(--chapter-bridge-progress));
+    }
+
+    .chapter-bridge::before {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .chapter-bridge::after {
+      right: 0;
+      background: linear-gradient(90deg, #8b9bbd, #E63946);
+      transform-origin: right center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .chapter-bridge::before,
+      .chapter-bridge::after {
+        transform: scaleX(1);
+      }
+    }
+
+    /* Science explainer */
     .scale-bridge {
       --scale-progress: 0;
       position: relative;
@@ -1629,12 +1670,7 @@
       </div>
     </section>
 
-    <div class="scale-bridge" aria-hidden="true">
-      <div class="scale-bridge__lens">
-        <span class="scale-bridge__cell"></span>
-      </div>
-      <div class="scale-bridge__caption">FROM THE GLOBAL TO THE MICROSCOPIC</div>
-    </div>
+    <div class="chapter-bridge" aria-hidden="true"></div>
 
     <section class="science-section" id="science-behind-amr">
       <div class="science-hero">
@@ -1906,31 +1942,32 @@
         updateBridge();
       }
 
-      // Scroll-linked global-to-microscopic transition. Progress reverses naturally on scroll-up.
-      const scaleBridge = document.querySelector(".scale-bridge");
-      if (scaleBridge) {
-        const reduceScaleMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reduceScaleMotion) {
-          scaleBridge.style.setProperty("--scale-progress", "1");
+      // The two edge lines converge at the centre as Chapter 3 enters view.
+      // Their progress reverses automatically when scrolling upward.
+      const chapterBridge = document.querySelector(".chapter-bridge");
+      if (chapterBridge) {
+        const reduceBridgeMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceBridgeMotion) {
+          chapterBridge.style.setProperty("--chapter-bridge-progress", "1");
         } else {
-          let scaleTicking = false;
-          const updateScaleBridge = () => {
-            const rect = scaleBridge.getBoundingClientRect();
+          let chapterBridgeTicking = false;
+          const updateChapterBridge = () => {
+            const rect = chapterBridge.getBoundingClientRect();
             const progress = Math.max(0, Math.min(1,
-              (window.innerHeight - rect.top) / (window.innerHeight + rect.height)
+              (window.innerHeight - rect.top) / (window.innerHeight * 0.55)
             ));
-            scaleBridge.style.setProperty("--scale-progress", progress.toFixed(3));
-            scaleTicking = false;
+            chapterBridge.style.setProperty("--chapter-bridge-progress", progress.toFixed(3));
+            chapterBridgeTicking = false;
           };
-          const requestScaleUpdate = () => {
-            if (!scaleTicking) {
-              window.requestAnimationFrame(updateScaleBridge);
-              scaleTicking = true;
+          const requestChapterBridgeUpdate = () => {
+            if (!chapterBridgeTicking) {
+              window.requestAnimationFrame(updateChapterBridge);
+              chapterBridgeTicking = true;
             }
           };
-          window.addEventListener("scroll", requestScaleUpdate, { passive: true });
-          window.addEventListener("resize", requestScaleUpdate);
-          updateScaleBridge();
+          window.addEventListener("scroll", requestChapterBridgeUpdate, { passive: true });
+          window.addEventListener("resize", requestChapterBridgeUpdate);
+          updateChapterBridge();
         }
       }
 
