@@ -289,6 +289,38 @@
       justify-content: center;
     }
 
+    .initiative-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #101010;
+    }
+
+    .initiative-background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .initiative-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(8,8,8,.88), rgba(8,8,8,.66));
+      pointer-events: none;
+    }
+
+    .initiative-section > :not(.initiative-background) {
+      position: relative;
+      z-index: 1;
+    }
+
     .section.light {
       background: #f4f4f4;
       color: #101010;
@@ -2068,7 +2100,10 @@
       </div>
     </section>
 
-    <section class="section" id="about">
+    <section class="section initiative-section" id="about">
+      <video class="initiative-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="/17243042_1920_1080_30fps.mp4" type="video/mp4">
+      </video>
       <div class="section-label">04 — The initiative</div>
       <h2>Youth-Led Science. <span style="font-family:'Cormorant Garamond',serif;color:#E63946;">Grounded in Evidence.</span></h2>
       <p style="color:#fff;">
