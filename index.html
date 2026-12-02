@@ -743,6 +743,120 @@
       }
     }
 
+    /* Cinematic scale-shift: global networks become a microscopic lens. */
+    .scale-bridge {
+      --scale-progress: 0;
+      position: relative;
+      height: clamp(300px, 44vh, 480px);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(36,107,253,.16), transparent 48%),
+        #080b12;
+    }
+
+    .scale-bridge::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      opacity: calc(1 - var(--scale-progress) * .85);
+      background:
+        radial-gradient(circle at 18% 32%, rgba(36,107,253,.85) 0 2px, transparent 3px),
+        radial-gradient(circle at 76% 24%, rgba(230,57,70,.8) 0 2px, transparent 3px),
+        radial-gradient(circle at 68% 78%, rgba(36,107,253,.8) 0 2px, transparent 3px),
+        radial-gradient(circle at 30% 72%, rgba(230,57,70,.75) 0 2px, transparent 3px),
+        linear-gradient(28deg, transparent 49.8%, rgba(90,130,190,.18) 50%, transparent 50.2%),
+        linear-gradient(148deg, transparent 49.8%, rgba(90,130,190,.16) 50%, transparent 50.2%);
+      background-size: 100% 100%;
+      transition: opacity .08s linear;
+    }
+
+    .scale-bridge__lens {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: clamp(170px, 25vw, 310px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(164,194,255,.75);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(230,57,70,.34) 0 3%, transparent 4%),
+        radial-gradient(circle at 38% 42%, rgba(230,57,70,.82) 0 4px, transparent 5px),
+        radial-gradient(circle at 62% 58%, rgba(36,107,253,.9) 0 5px, transparent 6px),
+        radial-gradient(circle at 56% 32%, rgba(230,57,70,.75) 0 3px, transparent 4px),
+        radial-gradient(circle, rgba(36,107,253,.16), rgba(8,11,18,.08) 68%);
+      box-shadow: 0 0 35px rgba(36,107,253,.24), inset 0 0 35px rgba(36,107,253,.2);
+      transform: translate(-50%, -50%) scale(calc(.22 + var(--scale-progress) * 4.8));
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .scale-bridge__lens::before,
+    .scale-bridge__lens::after {
+      content: "";
+      position: absolute;
+      inset: 13%;
+      border: 1px solid rgba(164,194,255,.35);
+      border-radius: 50%;
+    }
+
+    .scale-bridge__lens::after {
+      inset: 29%;
+      border-color: rgba(230,57,70,.45);
+    }
+
+    .scale-bridge__cell {
+      position: absolute;
+      width: 13%;
+      aspect-ratio: 1;
+      left: 44%;
+      top: 43%;
+      border-radius: 44% 56% 52% 48%;
+      background: rgba(230,57,70,.9);
+      box-shadow: 0 0 22px rgba(230,57,70,.55);
+      transform: rotate(28deg);
+    }
+
+    .scale-bridge__caption {
+      position: relative;
+      z-index: 2;
+      color: rgba(244,244,244,.88);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-align: center;
+      padding: 0 20px;
+      opacity: calc(1 - var(--scale-progress) * .9);
+      transform: translateY(calc(var(--scale-progress) * -16px));
+    }
+
+    @media (max-width: 600px) {
+      .scale-bridge {
+        height: 300px;
+      }
+      .scale-bridge__lens {
+        width: 180px;
+      }
+      .scale-bridge__caption {
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scale-bridge__lens {
+        transform: translate(-50%, -50%) scale(1.2);
+        will-change: auto;
+      }
+      .scale-bridge__caption,
+      .scale-bridge::before {
+        opacity: .2;
+        transform: none;
+      }
+    }
+
     /* Science explainer */
     .science-section {
       position: relative;
@@ -1515,6 +1629,13 @@
       </div>
     </section>
 
+    <div class="scale-bridge" aria-hidden="true">
+      <div class="scale-bridge__lens">
+        <span class="scale-bridge__cell"></span>
+      </div>
+      <div class="scale-bridge__caption">FROM THE GLOBAL TO THE MICROSCOPIC</div>
+    </div>
+
     <section class="science-section" id="science-behind-amr">
       <div class="science-hero">
         <video autoplay muted loop playsinline preload="none" aria-hidden="true">
@@ -1783,6 +1904,34 @@
         window.addEventListener("scroll", requestBridgeUpdate, { passive: true });
         window.addEventListener("resize", requestBridgeUpdate);
         updateBridge();
+      }
+
+      // Scroll-linked global-to-microscopic transition. Progress reverses naturally on scroll-up.
+      const scaleBridge = document.querySelector(".scale-bridge");
+      if (scaleBridge) {
+        const reduceScaleMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceScaleMotion) {
+          scaleBridge.style.setProperty("--scale-progress", "1");
+        } else {
+          let scaleTicking = false;
+          const updateScaleBridge = () => {
+            const rect = scaleBridge.getBoundingClientRect();
+            const progress = Math.max(0, Math.min(1,
+              (window.innerHeight - rect.top) / (window.innerHeight + rect.height)
+            ));
+            scaleBridge.style.setProperty("--scale-progress", progress.toFixed(3));
+            scaleTicking = false;
+          };
+          const requestScaleUpdate = () => {
+            if (!scaleTicking) {
+              window.requestAnimationFrame(updateScaleBridge);
+              scaleTicking = true;
+            }
+          };
+          window.addEventListener("scroll", requestScaleUpdate, { passive: true });
+          window.addEventListener("resize", requestScaleUpdate);
+          updateScaleBridge();
+        }
       }
 
       // Reveal the closing statement one character at a time when it enters view.
