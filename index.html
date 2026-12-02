@@ -321,6 +321,31 @@
       z-index: 1;
     }
 
+    .initiative-animated {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(7px);
+      transform: translateY(22px);
+      transition: opacity .9s ease, transform .9s cubic-bezier(.2,.75,.25,1), filter .9s ease;
+      will-change: opacity, transform, filter;
+    }
+    .initiative-grounded { transition-delay: .12s; }
+    .initiative-founder { transition-delay: .48s; }
+    .initiative-animated.is-visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .initiative-animated {
+        opacity: 1;
+        filter: none;
+        transform: none;
+        transition: none;
+        will-change: auto;
+      }
+    }
+
     .section.light {
       background: #f4f4f4;
       color: #101010;
@@ -2105,10 +2130,10 @@
         <source src="/17243042_1920_1080_30fps.mp4" type="video/mp4">
       </video>
       <div class="section-label">04 — The initiative</div>
-      <h2>Youth-Led Science. <span style="font-family:'Cormorant Garamond',serif;color:#E63946;">Grounded in Evidence.</span></h2>
+      <h2>Youth-Led Science. <span class="initiative-animated initiative-grounded" style="font-family:'Cormorant Garamond',serif;color:#E63946;">Grounded in Evidence.</span></h2>
       <p style="color:#fff;">
         Unified ReSISTANCE is an independent, youth-led science communication
-        initiative founded by <strong style="font-family:'Cormorant Garamond',serif;color:#E63946;">Syed Mohammed Ali</strong> to make
+        initiative founded by <strong class="initiative-animated initiative-founder" style="font-family:'Cormorant Garamond',serif;color:#E63946;">Syed Mohammed Ali</strong> to make
         antimicrobial resistance (AMR) research accessible to the public—because
         clear awareness empowers people to make informed choices and actively
         resist AMR.
@@ -2499,6 +2524,25 @@
           }
         });
       });
+
+      // Reveal the highlighted initiative heading and founder name on scroll.
+      const initiativeSection = document.querySelector(".initiative-section");
+      const initiativeHighlights = document.querySelectorAll(".initiative-animated");
+      if (initiativeSection && initiativeHighlights.length) {
+        const revealInitiative = () => initiativeHighlights.forEach(el => el.classList.add("is-visible"));
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            !("IntersectionObserver" in window)) {
+          revealInitiative();
+        } else {
+          const initiativeObserver = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+              revealInitiative();
+              initiativeObserver.disconnect();
+            }
+          }, { threshold: 0.2 });
+          initiativeObserver.observe(initiativeSection);
+        }
+      }
 
       const chart = document.querySelector(".amr-chart");
       if (!chart) return;
