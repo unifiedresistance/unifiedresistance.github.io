@@ -56,7 +56,18 @@
       font-size: 12px;
       letter-spacing: 2px;
       text-transform: uppercase;
+      transition: color .2s ease;
     }
+
+    nav a:hover { color: #8fb0ff; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links .research-link { color: #8fb0ff; }
 
     .hero {
       min-height: 100vh;
@@ -1268,8 +1279,10 @@
     }
 
     @media (max-width: 600px) {
-      nav { padding: 22px 6%; }
-      .brand img { width: 145px; }
+      nav { padding: 22px 5%; }
+      .brand img { width: 112px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 8px; letter-spacing: 1px; }
       h1 { letter-spacing: -2px; }
       .section { padding: 90px 8%; }
       .section h2 { letter-spacing: -1.5px; }
@@ -1287,9 +1300,12 @@
 <body>
   <nav>
     <div class="brand">
-      <img src="relogo.png" alt="Unified ReSISTANCE logo">
+      <a href="/" aria-label="Unified ReSISTANCE home"><img src="relogo.png" alt="Unified ReSISTANCE logo"></a>
     </div>
-    <a href="#about">About the initiative</a>
+    <div class="nav-links" aria-label="Main navigation">
+      <a href="#about">About the initiative</a>
+      <a class="research-link" href="/research/">Research ↗</a>
+    </div>
   </nav>
 
   <main>
@@ -1609,8 +1625,21 @@
       </p>
     </section>
 
+    <section class="section" id="research-cta" style="min-height:58vh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 50%,rgba(36,107,253,.12),transparent 42%),#141414;border-top:1px solid #ffffff12;">
+      <div class="section-label">05 — Contribute to research</div>
+      <h2>Your Voice. Our Shared Fight.</h2>
+      <p>
+        How much does the public know about antimicrobial resistance?
+        Share your perspective through our voluntary awareness survey.
+        Your anonymous responses will help us identify awareness levels
+        and knowledge gaps.
+      </p>
+      <a href="/research/" style="display:inline-flex;align-items:center;gap:18px;margin-top:34px;padding:17px 23px;border:1px solid #246bfd;color:#f4f4f4;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;width:fit-content;transition:background .25s ease;">CONTRIBUTE TO AMR RESEARCH <span aria-hidden="true">→</span></a>
+      <p style="margin-top:16px;font-size:12px;color:#777;">Voluntary participation · No name or email requested</p>
+    </section>
+
     <section class="section" id="awareness-cta" style="min-height:70vh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 50%,rgba(36,107,253,.13),transparent 42%),#101010;border-top:1px solid #ffffff12;">
-      <div class="section-label">05 — Take the next step</div>
+      <div class="section-label">06 — Take the next step</div>
       <h2>LET’S UNDERSTAND, BECOME AWARE AND <span style="font-family:'Cormorant Garamond',serif;font-style:italic;color:#e63946;">RESIST.</span></h2>
       <p>Antimicrobial resistance is a shared challenge. Understanding how it develops, how it spreads and why responsible antibiotic use matters is a starting point for meaningful change.</p>
       <a href="/quiz/" style="display:inline-flex;align-items:center;gap:18px;margin-top:38px;padding:17px 23px;background:#246bfd;color:#fff;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;width:fit-content;">TEST WHAT YOU KNOW <span aria-hidden="true">→</span></a>
