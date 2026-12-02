@@ -63,6 +63,13 @@
     @media(prefers-reduced-motion:reduce){.page-video-bg video{display:none}}
 
   </style>
+
+  <style id="site-page-transition">
+    #page-transition-curtain{position:fixed;inset:0;z-index:99999;background:#101010;opacity:1;pointer-events:none;transition:opacity .32s ease;}
+    #page-transition-curtain.is-clear{opacity:0;}
+    html.is-leaving #page-transition-curtain{opacity:1;pointer-events:all;}
+    @media(prefers-reduced-motion:reduce){#page-transition-curtain{transition:none;}}
+  </style>
 </head>
 <body>
   <div class="page-video-bg" aria-hidden="true">
@@ -358,5 +365,28 @@
       render();
     })();
   </script>
+
+  <div id="page-transition-curtain" aria-hidden="true"></div>
+  <script id="site-page-transition-script">
+    (()=>{
+      const curtain=document.getElementById("page-transition-curtain");
+      const showPage=()=>requestAnimationFrame(()=>curtain&&curtain.classList.add("is-clear"));
+      if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",showPage,{once:true});else showPage();
+      window.addEventListener("pageshow",showPage);
+      document.addEventListener("click",event=>{
+        const link=event.target.closest("a[href]");
+        if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        if(link.target&&link.target!=="_self")return;
+        if(link.hasAttribute("download"))return;
+        const destination=new URL(link.href,location.href);
+        if(destination.origin!==location.origin)return;
+        if(destination.pathname===location.pathname&&destination.search===location.search)return;
+        event.preventDefault();
+        document.documentElement.classList.add("is-leaving");
+        const delay=matchMedia("(prefers-reduced-motion: reduce)").matches?0:220;
+        setTimeout(()=>location.href=destination.href,delay);
+      });
+    })();
+  <\/script>
 </body>
 </html>
