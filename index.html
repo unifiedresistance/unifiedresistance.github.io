@@ -69,6 +69,30 @@
 
     .nav-links .research-link { color: #8fb0ff; }
 
+    .fight-word {
+      display: inline-block;
+      color: #E63946;
+      text-shadow: 0 0 18px rgba(230,57,70,.22);
+      animation: fightPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes fightPulse {
+      0%, 100% {
+        color: #E63946;
+        text-shadow: 0 0 10px rgba(230,57,70,.18);
+        transform: translateY(0);
+      }
+      50% {
+        color: #ff5260;
+        text-shadow: 0 0 25px rgba(230,57,70,.55);
+        transform: translateY(-2px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fight-word { animation: none; }
+    }
+
     .hero {
       min-height: 100vh;
       position: relative;
@@ -1627,7 +1651,7 @@
 
     <section class="section" id="research-cta" style="min-height:58vh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 50%,rgba(36,107,253,.12),transparent 42%),#141414;border-top:1px solid #ffffff12;">
       <div class="section-label">05 — Contribute to research</div>
-      <h2>Your Voice. Our Shared Fight.</h2>
+      <h2>Your Voice. Our Shared <span class="fight-word">Fight.</span></h2>
       <p>
         How much does the public know about antimicrobial resistance?
         Share your perspective through our voluntary awareness survey.
