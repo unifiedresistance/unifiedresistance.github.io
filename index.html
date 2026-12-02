@@ -585,13 +585,8 @@
       z-index: 2;
       pointer-events: none;
       background: linear-gradient(90deg, #246bfd 0%, #8b9bbd 52%, #E63946 100%);
-      transform: scaleX(0);
+      transform: scaleX(var(--bridge-progress, 0));
       transform-origin: left center;
-      transition: transform 1.15s cubic-bezier(.2,.7,.2,1);
-    }
-
-    .resistance-section.is-visible::before {
-      transform: scaleX(1);
     }
 
     .resistance-video-panel {
@@ -1765,18 +1760,29 @@
         crisisHeading.classList.add("is-entered");
       }
 
-      // Ease the mountain footage and section copy into view after the challenge section.
+      // Keep the section transition tied to scroll position in both directions:
+      // it expands on the way down and recedes on the way back up.
       const resistanceSection = document.querySelector(".resistance-section");
-      if (resistanceSection && "IntersectionObserver" in window) {
-        const resistanceSectionObserver = new IntersectionObserver(entries => {
-          if (entries.some(entry => entry.isIntersecting)) {
-            resistanceSection.classList.add("is-visible");
-            resistanceSectionObserver.disconnect();
-          }
-        }, { threshold: 0.12 });
-        resistanceSectionObserver.observe(resistanceSection);
-      } else if (resistanceSection) {
+      if (resistanceSection) {
         resistanceSection.classList.add("is-visible");
+        let bridgeTicking = false;
+        const updateBridge = () => {
+          const sectionTop = resistanceSection.getBoundingClientRect().top;
+          const progress = Math.max(0, Math.min(1,
+            (window.innerHeight - sectionTop) / (window.innerHeight * 0.55)
+          ));
+          resistanceSection.style.setProperty("--bridge-progress", progress.toFixed(3));
+          bridgeTicking = false;
+        };
+        const requestBridgeUpdate = () => {
+          if (!bridgeTicking) {
+            window.requestAnimationFrame(updateBridge);
+            bridgeTicking = true;
+          }
+        };
+        window.addEventListener("scroll", requestBridgeUpdate, { passive: true });
+        window.addEventListener("resize", requestBridgeUpdate);
+        updateBridge();
       }
 
       // Reveal the closing statement one character at a time when it enters view.
