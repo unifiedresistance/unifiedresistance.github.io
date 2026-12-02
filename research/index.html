@@ -5,7 +5,14 @@
 <link rel="icon" type="image/png" sizes="1024x1024" href="/Gemini_Generated_Image_8zy1bz8zy1bz8zy1%20(1).png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#101010;--white:#f4f4f4;--blue:#246bfd;--red:#e63946;--line:#303030}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 72% 35%,rgba(36,107,253,.12),transparent 38%),var(--bg);color:var(--white);font-family:"DM Sans",Arial,sans-serif}a{color:inherit;text-decoration:none}.topbar{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:2px;text-transform:uppercase}.brand img{width:40px;height:40px;object-fit:contain}.back{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#aaa}header.topbar,main,footer{position:relative;z-index:1}main{width:min(1080px,88%);margin:0 auto;padding:clamp(80px,12vh,140px) 0 110px;position:relative;isolation:isolate}main .research-content{position:relative;z-index:1}main .research-page-background{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;opacity:.28;z-index:0;pointer-events:none}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:26px}h1{max-width:900px;font-size:clamp(48px,8vw,96px);line-height:.98;letter-spacing:-5px;font-weight:600;margin:0}h1 em{font-family:"Cormorant Garamond",Georgia,serif;color:var(--red);font-weight:600}.intro{max-width:670px;color:#aaa;font-size:16px;line-height:1.9;margin:30px 0 42px}.action-row{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap}.action{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;transition:.2s;border:1px solid transparent}.primary{background:var(--blue);color:white}.primary:hover{background:#174fc4;transform:translateY(-2px)}.secondary{border-color:#555;color:#ddd}.secondary:hover{border-color:var(--blue);color:white}.counter{display:flex;flex-direction:column;justify-content:center;min-width:190px;padding:12px 22px;border-left:1px solid #444}.counter strong{font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-1px}.counter span{font-size:9px;letter-spacing:1.6px;color:#888;margin-top:6px}.counter small{font-size:10px;color:#666;margin-top:5px}.details{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:90px;padding-top:30px;border-top:1px solid var(--line)}.detail h2{font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 13px;color:#ddd}.detail p{max-width:470px;color:#888;font-size:13px;line-height:1.8;margin:0}.notice{margin-top:32px;padding:18px 20px;border-left:2px solid var(--blue);background:#ffffff08;color:#888;font-size:12px;line-height:1.8}footer{border-top:1px solid #ffffff12;padding:26px 7%;color:#666;font-size:11px;line-height:1.8}@media(max-width:650px){.topbar{padding:0 6%;height:68px}.brand{font-size:10px;letter-spacing:1px}.brand img{width:32px;height:32px}.back{font-size:9px}main{padding:75px 0 80px}h1{letter-spacing:-2.5px}.intro{font-size:14px}.action-row{display:grid;grid-template-columns:1fr}.counter{border-left:0;border-top:1px solid #444;padding:18px 2px}.details{grid-template-columns:1fr;gap:24px;margin-top:65px}}
-</style></head>
+</style>
+  <style id="site-page-transition">
+    #page-transition-curtain{position:fixed;inset:0;z-index:99999;background:#101010;opacity:1;pointer-events:none;transition:opacity .32s ease;}
+    #page-transition-curtain.is-clear{opacity:0;}
+    html.is-leaving #page-transition-curtain{opacity:1;pointer-events:all;}
+    @media(prefers-reduced-motion:reduce){#page-transition-curtain{transition:none;}}
+  </style>
+</head>
 <body><header class="topbar"><a class="brand" href="../"><img src="../relogo.png" alt=""><span>Unified ReSISTANCE</span></a><a class="back" href="../">← Main initiative</a></header>
 <main><video class="research-page-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"><source src="/2530656-hd_1920_1080_30fps.mp4" type="video/mp4"></video><div class="research-content"><div class="eyebrow">Public awareness · Research participation</div><h1>Your voice.<br>Our shared <em>fight.</em></h1>
 <p class="intro">Antimicrobial resistance affects everyone, but awareness is not always equal. This anonymous educational survey explores what people know, believe and do in relation to antimicrobial resistance and antibiotic use. Your response will contribute to a clearer picture of awareness and knowledge gaps.</p>
@@ -17,4 +24,27 @@
 const APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbzbJETwFu9Bf6mLeZt_32_TA4mU1QAGAMYd74jM29F62PcBGVbatORRjDhpqrVjnSTowA/exec";
 const surveyLink=document.getElementById("survey-link"),countNode=document.getElementById("submission-count"),statusNode=document.getElementById("counter-status");
 if(APPS_SCRIPT_URL.startsWith("https://script.google.com/")){surveyLink.href=APPS_SCRIPT_URL;surveyLink.textContent="Take the AMR survey →";surveyLink.removeAttribute("aria-disabled");window.receiveSubmissionCount=data=>{if(data&&Number.isFinite(Number(data.count))){countNode.textContent=Number(data.count).toLocaleString("en-IN");statusNode.textContent="Updated from completed responses."}else statusNode.textContent="Count is temporarily unavailable."};const request=document.createElement("script");request.src=APPS_SCRIPT_URL+"?action=count&callback=receiveSubmissionCount";request.onerror=()=>statusNode.textContent="Count is temporarily unavailable.";document.body.appendChild(request)}
-</script></body></html>
+</script>
+  <div id="page-transition-curtain" aria-hidden="true"></div>
+  <script id="site-page-transition-script">
+    (()=>{
+      const curtain=document.getElementById("page-transition-curtain");
+      const showPage=()=>requestAnimationFrame(()=>curtain&&curtain.classList.add("is-clear"));
+      if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",showPage,{once:true});else showPage();
+      window.addEventListener("pageshow",showPage);
+      document.addEventListener("click",event=>{
+        const link=event.target.closest("a[href]");
+        if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        if(link.target&&link.target!=="_self")return;
+        if(link.hasAttribute("download"))return;
+        const destination=new URL(link.href,location.href);
+        if(destination.origin!==location.origin)return;
+        if(destination.pathname===location.pathname&&destination.search===location.search)return;
+        event.preventDefault();
+        document.documentElement.classList.add("is-leaving");
+        const delay=matchMedia("(prefers-reduced-motion: reduce)").matches?0:220;
+        setTimeout(()=>location.href=destination.href,delay);
+      });
+    })();
+  <\/script>
+</body></html>
