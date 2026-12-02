@@ -220,10 +220,19 @@
         const headerMaxW=560,headerMaxH=260;
         const headerScale=Math.min(headerMaxW/headerLogo.width,headerMaxH/headerLogo.height);
         const headerW=headerLogo.width*headerScale,headerH=headerLogo.height*headerScale;
+        // Give the logo a solid black header panel so its artwork has clear contrast.
+        const headerPanelX=W/2-690,headerPanelY=155,headerPanelW=1380,headerPanelH=330;
+        ctx.save();
+        ctx.fillStyle="#080808";
+        ctx.fillRect(headerPanelX,headerPanelY,headerPanelW,headerPanelH);
+        ctx.strokeStyle="#246bfd";
+        ctx.lineWidth=5;
+        ctx.strokeRect(headerPanelX+3,headerPanelY+3,headerPanelW-6,headerPanelH-6);
+        ctx.restore();
         ctx.drawImage(headerLogo,(W-headerW)/2,185+(headerMaxH-headerH)/2,headerW,headerH);
 
         ctx.fillStyle="#246bfd";
-        ctx.fillRect(W/2-150,485,300,7);
+        ctx.fillRect(W/2-150,535,300,7);
 
         ctx.fillStyle="#101010";
         ctx.font="700 142px 'DM Sans', Arial, sans-serif";
