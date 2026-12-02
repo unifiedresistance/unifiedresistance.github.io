@@ -59,23 +59,9 @@
     .review-item{padding:12px 0;border-bottom:1px solid #ffffff12;font-size:13px;line-height:1.6;color:#bbb}
     .review-item strong{color:#f4f4f4}
     footer{border-top:1px solid #ffffff12;padding:26px 7%;color:#666;font-size:11px;line-height:1.8;letter-spacing:.5px}
-    #print-certificate{display:none}
     @media(max-width:600px){.topbar{padding:0 6%;height:66px}.brand{font-size:10px;letter-spacing:1px}.brand img{width:31px;height:31px}.back{font-size:10px}main{padding:65px 0 80px}.quiz-controls{align-items:flex-end}.action{padding:13px 15px}.quiz-shell{padding:22px 18px}}
     @media(prefers-reduced-motion:reduce){.page-video-bg video{display:none}}
-    @media print{
-      @page{size:landscape;margin:12mm}
-      body{background:white!important;color:#101010!important}
-      body>*{display:none!important}
-      #print-certificate{display:flex!important;min-height:175mm;align-items:center;justify-content:center;padding:12mm;background:#fff!important;color:#101010!important}
-      .cert-frame{width:100%;height:100%;border:3px solid #101010;padding:13mm;text-align:center;display:flex;flex-direction:column;justify-content:center;outline:1px solid #246bfd;outline-offset:-8px}
-      .cert-brand{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#555}
-      .cert-title{font-size:44px;letter-spacing:2px;margin:18px 0 5px}
-      .cert-title span{color:#e63946}
-      .cert-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:28px;margin:0 0 24px}
-      .cert-name{font-size:34px;font-weight:600;border-bottom:1px solid #888;padding:0 20px 8px;align-self:center;min-width:55%;margin:12px 0 18px}
-      .cert-copy{font-size:14px;color:#444;line-height:1.7;margin:0 auto;max-width:650px}
-      .cert-foot{display:flex;justify-content:space-between;margin-top:35px;font-size:10px;letter-spacing:1px;color:#555}
-    }
+
   </style>
 </head>
 <body>
@@ -113,10 +99,10 @@
         <label class="name-label" for="certificate-name">Name for your certificate</label>
         <input class="name-input" id="certificate-name" maxlength="70" autocomplete="name" placeholder="Enter your name">
         <div class="quiz-controls">
-          <button class="action" id="print-button">Get my certificate ↗</button>
+          <button class="action" id="print-button">DOWNLOAD MY CERTIFICATE ↓</button>
           <button class="action" id="retry-button" style="background:#303030">Retake quiz</button>
         </div>
-        <p class="certificate-note">Your name is used only to create the printable certificate in this browser. It is not submitted or stored by this website. Use your browser’s print option to save it as a PDF.</p>
+        <p class="certificate-note">Your name and quiz score are used only to generate the PDF on this device. Nothing is submitted to or stored by this website.</p>
         <div class="review" id="review"><h3>What you learned</h3></div>
       </div>
     </section>
@@ -126,16 +112,6 @@
     An independent educational initiative. Not affiliated with the United Nations or WHO.
   </footer>
 
-  <section id="print-certificate" aria-hidden="true">
-    <div class="cert-frame">
-      <div class="cert-brand">Unified ReSISTANCE · Science · Awareness · Action</div>
-      <h2 class="cert-title">Certificate of <span>AWARE</span>ness</h2>
-      <p class="cert-sub">Presented to</p>
-      <div class="cert-name" id="cert-recipient">Participant</div>
-      <p class="cert-copy">For completing the Unified ReSISTANCE introductory quiz on antimicrobial resistance and taking a step towards understanding this global public-health challenge.</p>
-      <div class="cert-foot"><span>COMPLETION CERTIFICATE</span><span id="cert-date"></span></div>
-    </div>
-  </section>
 
   <script>
     (() => {
@@ -190,13 +166,153 @@
       next.addEventListener("click",()=>{if(!selected)return;if(current<questions.length-1){current++;render();}else finish();});
       document.getElementById("retry-button").addEventListener("click",()=>{current=0;score=0;answers=[];reviewReset();resultView.classList.remove("show");questionView.style.display="block";document.getElementById("answer-hint").textContent="Choose one answer to continue.";render();});
       function reviewReset(){document.getElementById("review").innerHTML="<h3>What you learned</h3>";document.getElementById("certificate-name").value="";}
-      document.getElementById("print-button").addEventListener("click",()=>{
+      const downloadCertificate = async () => {
         const name=document.getElementById("certificate-name").value.trim();
-        if(!name){document.getElementById("certificate-name").focus();document.getElementById("certificate-name").setCustomValidity("Enter a name for your certificate.");document.getElementById("certificate-name").reportValidity();document.getElementById("certificate-name").setCustomValidity("");return;}
-        document.getElementById("cert-recipient").textContent=name;
-        document.getElementById("cert-date").textContent=new Intl.DateTimeFormat(undefined,{year:"numeric",month:"long",day:"numeric"}).format(new Date());
-        window.print();
-      });
+        if(!name){
+          const input=document.getElementById("certificate-name");
+          input.focus();
+          input.setCustomValidity("Enter your name to personalise the certificate.");
+          input.reportValidity();
+          input.setCustomValidity("");
+          return;
+        }
+
+        const canvas=document.createElement("canvas");
+        canvas.width=3508;
+        canvas.height=2480;
+        const ctx=canvas.getContext("2d");
+        const W=canvas.width,H=canvas.height;
+
+        // Warm paper, double frame and restrained brand colours.
+        ctx.fillStyle="#f4f2ec";
+        ctx.fillRect(0,0,W,H);
+        ctx.strokeStyle="#101010";
+        ctx.lineWidth=12;
+        ctx.strokeRect(82,82,W-164,H-164);
+        ctx.strokeStyle="#246bfd";
+        ctx.lineWidth=3;
+        ctx.strokeRect(112,112,W-224,H-224);
+
+        // Abstract orbit details: a subtle visual reference to connected systems.
+        ctx.save();
+        ctx.globalAlpha=.16;
+        ctx.strokeStyle="#246bfd";
+        ctx.lineWidth=7;
+        ctx.beginPath();ctx.arc(330,360,120,0,Math.PI*2);ctx.stroke();
+        ctx.beginPath();ctx.arc(330,360,76,0,Math.PI*2);ctx.stroke();
+        ctx.beginPath();ctx.arc(W-330,H-360,120,0,Math.PI*2);ctx.stroke();
+        ctx.beginPath();ctx.arc(W-330,H-360,76,0,Math.PI*2);ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign="center";
+        ctx.fillStyle="#101010";
+        ctx.font="600 42px 'DM Sans', Arial, sans-serif";
+        ctx.fillText("U N I F I E D   R e S I S T A N C E",W/2,350);
+
+        ctx.fillStyle="#246bfd";
+        ctx.fillRect(W/2-150,420,300,7);
+
+        ctx.fillStyle="#101010";
+        ctx.font="700 142px 'DM Sans', Arial, sans-serif";
+        ctx.fillText("CERTIFICATE",W/2,790);
+
+        ctx.fillStyle="#e63946";
+        ctx.font="italic 600 76px 'Cormorant Garamond', Georgia, serif";
+        ctx.fillText("RESISTANCE THROUGH AWARENESS",W/2,920);
+
+        ctx.fillStyle="#555555";
+        ctx.font="500 34px 'DM Sans', Arial, sans-serif";
+        ctx.fillText("THIS CERTIFICATE IS PRESENTED TO",W/2,1170);
+
+        let nameSize=122;
+        ctx.font="600 "+nameSize+"px 'Cormorant Garamond', Georgia, serif";
+        while(ctx.measureText(name).width>W-700 && nameSize>64){
+          nameSize-=4;
+          ctx.font="600 "+nameSize+"px 'Cormorant Garamond', Georgia, serif";
+        }
+        ctx.fillStyle="#101010";
+        ctx.fillText(name,W/2,1400);
+        ctx.strokeStyle="#777777";
+        ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(720,1460);ctx.lineTo(W-720,1460);ctx.stroke();
+
+        ctx.fillStyle="#444444";
+        ctx.font="400 38px 'DM Sans', Arial, sans-serif";
+        ctx.fillText("In recognition of completing the Unified ReSISTANCE introductory quiz",W/2,1640);
+        ctx.fillText("and taking a step towards understanding antimicrobial resistance.",W/2,1705);
+
+        ctx.fillStyle="#246bfd";
+        ctx.font="600 38px 'DM Sans', Arial, sans-serif";
+        ctx.fillText("QUIZ SCORE   "+score+" / "+questions.length,W/2,1880);
+
+        ctx.strokeStyle="#c7c4bc";
+        ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(360,2040);ctx.lineTo(W-360,2040);ctx.stroke();
+
+        const issued=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
+        ctx.textAlign="left";
+        ctx.fillStyle="#555555";
+        ctx.font="500 27px 'DM Sans', Arial, sans-serif";
+        ctx.fillText("DATE OF COMPLETION",390,2140);
+        ctx.fillStyle="#101010";
+        ctx.font="600 34px 'DM Sans', Arial, sans-serif";
+        ctx.fillText(issued,390,2200);
+
+        ctx.textAlign="right";
+        ctx.fillStyle="#101010";
+        ctx.font="600 34px 'DM Sans', Arial, sans-serif";
+        ctx.fillText("UNIFIED ReSISTANCE",W-390,2160);
+        ctx.fillStyle="#777777";
+        ctx.font="400 23px 'DM Sans', Arial, sans-serif";
+        ctx.fillText("AN INDEPENDENT EDUCATIONAL INITIATIVE",W-390,2210);
+
+        ctx.textAlign="center";
+        ctx.fillStyle="#777777";
+        ctx.font="400 21px 'DM Sans', Arial, sans-serif";
+        ctx.fillText("Completion recognition · Not a professional qualification or formal accreditation",W/2,2330);
+
+        // Package the rendered certificate as a one-page PDF, without a third-party library.
+        const dataUrl=canvas.toDataURL("image/jpeg",0.94);
+        const binary=atob(dataUrl.split(",")[1]);
+        const jpg=new Uint8Array(binary.length);
+        for(let i=0;i<binary.length;i++)jpg[i]=binary.charCodeAt(i);
+        const encoder=new TextEncoder();
+        const enc=(value)=>encoder.encode(value);
+        const join=(parts)=>{
+          const total=parts.reduce((sum,part)=>sum+part.length,0);
+          const out=new Uint8Array(total);
+          let offset=0;
+          for(const part of parts){out.set(part,offset);offset+=part.length;}
+          return out;
+        };
+        const content=enc("q\n841.89 0 0 595.28 0 0 cm\n/Im0 Do\nQ\n");
+        const objects=[
+          enc("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"),
+          enc("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n"),
+          enc("3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n"),
+          join([enc("4 0 obj\n<< /Type /XObject /Subtype /Image /Width "+W+" /Height "+H+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpg.length+" >>\nstream\n"),jpg,enc("\nendstream\nendobj\n")]),
+          join([enc("5 0 obj\n<< /Length "+content.length+" >>\nstream\n"),content,enc("endstream\nendobj\n")])
+        ];
+        const parts=[enc("%PDF-1.4\n")];
+        const offsets=[0];
+        let byteLength=parts[0].length;
+        for(const object of objects){offsets.push(byteLength);parts.push(object);byteLength+=object.length;}
+        const xrefOffset=byteLength;
+        let xref="xref\n0 6\n0000000000 65535 f \n";
+        for(let i=1;i<offsets.length;i++)xref+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";
+        xref+="trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xrefOffset+"\n%%EOF";
+        parts.push(enc(xref));
+        const pdf=new Blob([join(parts)],{type:"application/pdf"});
+        const url=URL.createObjectURL(pdf);
+        const link=document.createElement("a");
+        link.href=url;
+        link.download="resistance-through-awareness-certificate.pdf";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),1500);
+      };
+      document.getElementById("print-button").addEventListener("click",downloadCertificate);
       render();
     })();
   </script>
