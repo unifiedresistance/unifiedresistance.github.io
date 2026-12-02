@@ -1451,6 +1451,99 @@
       .science-card:hover { transform: none; }
     }
 
+    /* UN Sustainable Development Goals alignment */
+    .sdg-alignment {
+      display: block;
+      padding: clamp(76px, 10vw, 130px) 8%;
+      background:
+        radial-gradient(ellipse at 12% 15%, rgba(36,107,253,.10), transparent 38%),
+        #0c0d10;
+      border-top: 1px solid #ffffff18;
+    }
+
+    .sdg-alignment .sdg-intro {
+      max-width: 760px;
+      margin: 18px 0 48px;
+      color: #b7b7b7;
+      font-size: clamp(15px, 1.5vw, 18px);
+      line-height: 1.8;
+    }
+
+    .sdg-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .sdg-card {
+      min-height: 270px;
+      padding: 25px 22px;
+      border-top: 4px solid var(--sdg-color);
+      background: #17191d;
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .sdg-card:hover {
+      transform: translateY(-5px);
+      background: #1d2025;
+    }
+
+    .sdg-number {
+      color: var(--sdg-color);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .sdg-card h3 {
+      margin: 22px 0 12px;
+      color: #f4f4f4;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .sdg-card p {
+      margin: 0 0 20px;
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .sdg-card a {
+      margin-top: auto;
+      color: var(--sdg-color);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-decoration: none;
+    }
+
+    .sdg-note {
+      margin: 34px 0 0;
+      padding-left: 17px;
+      border-left: 2px solid #E63946;
+      color: #8f9299;
+      font-size: 12px;
+      line-height: 1.8;
+      max-width: 850px;
+    }
+
+    @media (max-width: 900px) {
+      .sdg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .sdg-grid { grid-template-columns: 1fr; }
+      .sdg-card { min-height: 220px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sdg-card { transition: none; }
+      .sdg-card:hover { transform: none; }
+    }
+
     footer {
       padding: 45px 8%;
       border-top: 1px solid #292929;
@@ -1869,6 +1962,51 @@
       <p>Antimicrobial resistance is a shared challenge. Understanding how it develops, how it spreads and why responsible antibiotic use matters is a starting point for meaningful change.</p>
       <a href="/quiz/" style="display:inline-flex;align-items:center;gap:18px;margin-top:38px;padding:17px 23px;background:#246bfd;color:#fff;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;width:fit-content;">TEST WHAT YOU KNOW <span aria-hidden="true">→</span></a>
       <p style="margin-top:18px;font-size:12px;color:#777;">Five questions. One step towards awareness. Earn your Certificate of AWAREness.</p>
+    </section>
+    <section class="sdg-alignment" id="sdg-alignment" aria-labelledby="sdg-heading">
+      <div class="section-label">07 — Global alignment</div>
+      <h2 id="sdg-heading">A GLOBAL GOAL. A SHARED <span style="font-family:'Cormorant Garamond',serif;font-style:italic;color:#E63946;">RESPONSIBILITY.</span></h2>
+      <p class="sdg-intro">
+        Antimicrobial resistance is connected to health, water and sanitation,
+        responsible production and international cooperation. UNified ReSISTANCE
+        supports these priorities through independent science communication,
+        public awareness and education.
+      </p>
+
+      <div class="sdg-grid">
+        <article class="sdg-card" style="--sdg-color:#4C9F38;">
+          <span class="sdg-number">SDG 03</span>
+          <h3>Good Health and Well-being</h3>
+          <p>AMR can make infections harder to treat. Clear public understanding of resistance and responsible antimicrobial use supports the goal of healthier lives.</p>
+          <a href="https://sdgs.un.org/goals/goal3" target="_blank" rel="noopener noreferrer">EXPLORE GOAL 3 ↗</a>
+        </article>
+
+        <article class="sdg-card" style="--sdg-color:#26BDE2;">
+          <span class="sdg-number">SDG 06</span>
+          <h3>Clean Water and Sanitation</h3>
+          <p>Safe water, sanitation and hygiene help prevent infections and reduce opportunities for resistant microorganisms to spread through the environment.</p>
+          <a href="https://sdgs.un.org/goals/goal6" target="_blank" rel="noopener noreferrer">EXPLORE GOAL 6 ↗</a>
+        </article>
+
+        <article class="sdg-card" style="--sdg-color:#BF8B2E;">
+          <span class="sdg-number">SDG 12</span>
+          <h3>Responsible Consumption and Production</h3>
+          <p>Responsible practices across healthcare, agriculture and food systems matter because antimicrobial use and environmental pathways are part of the AMR challenge.</p>
+          <a href="https://sdgs.un.org/goals/goal12" target="_blank" rel="noopener noreferrer">EXPLORE GOAL 12 ↗</a>
+        </article>
+
+        <article class="sdg-card" style="--sdg-color:#19486A;">
+          <span class="sdg-number">SDG 17</span>
+          <h3>Partnerships for the Goals</h3>
+          <p>AMR crosses borders and sectors. Shared knowledge, research and coordinated action are essential to building an effective response.</p>
+          <a href="https://sdgs.un.org/goals/goal17" target="_blank" rel="noopener noreferrer">EXPLORE GOAL 17 ↗</a>
+        </article>
+      </div>
+
+      <p class="sdg-note">
+        This is an independent educational alignment with selected Sustainable Development Goals.
+        UNified ReSISTANCE is not an official United Nations initiative and does not claim UN endorsement.
+      </p>
     </section>
   </main>
 
