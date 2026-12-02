@@ -182,6 +182,17 @@
         canvas.height=2480;
         const ctx=canvas.getContext("2d");
         const W=canvas.width,H=canvas.height;
+        const loadImage=(src)=>new Promise((resolve,reject)=>{
+          const image=new Image();
+          image.onload=()=>resolve(image);
+          image.onerror=()=>reject(new Error("Could not load certificate logo: "+src));
+          image.src=src;
+        });
+        const logos=await Promise.all([
+          loadImage("../relogo.png"),
+          loadImage("../Gemini_Generated_Image_8zy1bz8zy1bz8zy1%20(1).png")
+        ]);
+        const headerLogo=logos[0],sealLogo=logos[1];
 
         // Warm paper, double frame and restrained brand colours.
         ctx.fillStyle="#f4f2ec";
@@ -205,12 +216,14 @@
         ctx.restore();
 
         ctx.textAlign="center";
-        ctx.fillStyle="#101010";
-        ctx.font="600 42px 'DM Sans', Arial, sans-serif";
-        ctx.fillText("U N I F I E D   R e S I S T A N C E",W/2,350);
+        // Current project logo as the certificate's top header.
+        const headerMaxW=560,headerMaxH=260;
+        const headerScale=Math.min(headerMaxW/headerLogo.width,headerMaxH/headerLogo.height);
+        const headerW=headerLogo.width*headerScale,headerH=headerLogo.height*headerScale;
+        ctx.drawImage(headerLogo,(W-headerW)/2,185+(headerMaxH-headerH)/2,headerW,headerH);
 
         ctx.fillStyle="#246bfd";
-        ctx.fillRect(W/2-150,420,300,7);
+        ctx.fillRect(W/2-150,485,300,7);
 
         ctx.fillStyle="#101010";
         ctx.font="700 142px 'DM Sans', Arial, sans-serif";
@@ -250,13 +263,33 @@
         ctx.beginPath();ctx.moveTo(360,2040);ctx.lineTo(W-360,2040);ctx.stroke();
 
         const issued=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
+        // Original favicon artwork as a compact seal in the lower-left corner.
+        const sealX=210,sealY=2070,sealSize=210;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(sealX+sealSize/2,sealY+sealSize/2,sealSize/2+13,0,Math.PI*2);
+        ctx.fillStyle="#f4f2ec";
+        ctx.fill();
+        ctx.lineWidth=8;
+        ctx.strokeStyle="#246bfd";
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(sealX+sealSize/2,sealY+sealSize/2,sealSize/2-5,0,Math.PI*2);
+        ctx.lineWidth=3;
+        ctx.strokeStyle="#101010";
+        ctx.stroke();
+        const sealScale=Math.min((sealSize-42)/sealLogo.width,(sealSize-42)/sealLogo.height);
+        const sealW=sealLogo.width*sealScale,sealH=sealLogo.height*sealScale;
+        ctx.drawImage(sealLogo,sealX+(sealSize-sealW)/2,sealY+(sealSize-sealH)/2,sealW,sealH);
+        ctx.restore();
+
         ctx.textAlign="left";
         ctx.fillStyle="#555555";
         ctx.font="500 27px 'DM Sans', Arial, sans-serif";
-        ctx.fillText("DATE OF COMPLETION",390,2140);
+        ctx.fillText("DATE OF COMPLETION",500,2140);
         ctx.fillStyle="#101010";
         ctx.font="600 34px 'DM Sans', Arial, sans-serif";
-        ctx.fillText(issued,390,2200);
+        ctx.fillText(issued,500,2200);
 
         ctx.textAlign="right";
         ctx.fillStyle="#101010";
