@@ -1914,7 +1914,7 @@
 
         <div class="chart-bottom">
           <div class="chart-stat">
-            <strong><span class="chart-summary-counter" aria-live="off">1.06M</span></strong>
+            <strong><span class="chart-summary-value chart-summary-left" aria-live="off">1.06M</span> <span>→</span> <span class="chart-summary-value chart-summary-right" aria-live="off">1.14M</span></strong>
             <small>Annual deaths · 2021 estimate to 2050 forecast</small>
           </div>
           <div class="chart-note">
@@ -2642,9 +2642,10 @@
           for (let i = 0; i < 4; i++) showMilestone(i);
           if (glow) glow.style.opacity = "1";
           if (coords.length) moveTracer(coords[coords.length - 1].x, coords[coords.length - 1].y);
-          chart.querySelectorAll("[data-countup]").forEach(el => {
-            el.textContent = Number(el.dataset.countup).toFixed(2) + "M";
-          });
+          const summaryLeft = chart.querySelector(".chart-summary-left");
+          const summaryRight = chart.querySelector(".chart-summary-right");
+          if (summaryLeft) summaryLeft.textContent = "1.14M";
+          if (summaryRight) summaryRight.textContent = "1.91M";
           const section = chart.closest(".crisis-section");
           if (section) section.classList.add("impact-reached");
           return;
@@ -2697,20 +2698,32 @@
         };
         requestAnimationFrame(tick);
 
-        // One summary counter follows the same four data milestones as the blue tracer.
-        const summaryCounter = chart.querySelector(".chart-summary-counter");
-        const milestoneValues = [1.06, 1.20, 1.14, 1.91];
+        // Keep the summary in A → B form: the left value traces the historical estimates,
+        // then the right value moves from the 2021 estimate to the 2050 forecast.
+        const summaryLeft = chart.querySelector(".chart-summary-left");
+        const summaryRight = chart.querySelector(".chart-summary-right");
+        const historicalValues = [1.06, 1.20, 1.14];
         const updateSummaryCounter = distance => {
-          if (!summaryCounter) return;
-          let segment = 0;
-          while (segment < milestones.length - 2 && distance > milestones[segment + 1]) segment++;
-          const startDistance = milestones[segment];
-          const endDistance = milestones[segment + 1];
-          const span = Math.max(1, endDistance - startDistance);
-          const progress = Math.max(0, Math.min(1, (distance - startDistance) / span));
-          const value = milestoneValues[segment] +
-            (milestoneValues[segment + 1] - milestoneValues[segment]) * progress;
-          summaryCounter.textContent = value.toFixed(2) + "M";
+          if (!summaryLeft || !summaryRight) return;
+          if (distance <= milestones[2]) {
+            let segment = distance <= milestones[1] ? 0 : 1;
+            const startDistance = milestones[segment];
+            const endDistance = milestones[segment + 1];
+            const progress = Math.max(0, Math.min(1,
+              (distance - startDistance) / Math.max(1, endDistance - startDistance)
+            ));
+            const value = historicalValues[segment] +
+              (historicalValues[segment + 1] - historicalValues[segment]) * progress;
+            summaryLeft.textContent = value.toFixed(2) + "M";
+            summaryRight.textContent = "1.14M";
+          } else {
+            const progress = Math.max(0, Math.min(1,
+              (distance - milestones[2]) / Math.max(1, milestones[3] - milestones[2])
+            ));
+            const forecast = 1.14 + (1.91 - 1.14) * progress;
+            summaryLeft.textContent = "1.14M";
+            summaryRight.textContent = forecast.toFixed(2) + "M";
+          }
         };
         updateSummaryCounter(0);
       }
