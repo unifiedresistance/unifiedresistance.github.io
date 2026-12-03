@@ -1,0 +1,67 @@
+name: Optimize background videos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".video-optimization-trigger"
+      - ".github/workflows/optimize-videos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Compress MP4 files in place
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            size=$(stat -c%s "$file")
+            # Leave tiny placeholder files untouched.
+            if [ "$size" -lt 1000000 ]; then
+              echo "Skipping small file: $file ($size bytes)"
+              continue
+            fi
+
+            tmp="${file%.mp4}.optimized.mp4"
+            echo "Optimizing: $file ($size bytes)"
+            ffmpeg -hide_banner -loglevel error -y -i "$file" \
+              -vf "scale='min(1280,iw)':'min(720,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2,fps=30" \
+              -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p \
+              -an -movflags +faststart "$tmp"
+
+            new_size=$(stat -c%s "$tmp")
+            if [ "$new_size" -lt "$size" ]; then
+              mv "$tmp" "$file"
+              echo "Replaced $file: $size -> $new_size bytes"
+            else
+              rm "$tmp"
+              echo "Kept original (already smaller): $file"
+            fi
+          done < <(find . -type f -iname '*.mp4' -not -path './.git/*' -print0)
+
+      - name: Commit optimized videos
+        run: |
+          if git diff --quiet -- '*.mp4'; then
+            echo "No video files needed changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.mp4'
+          git commit -m "Optimize background video assets for faster loading"
+          git push
