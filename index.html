@@ -1894,10 +1894,10 @@
 
           <!-- Blue tracer follows the complete red line, including the forecast. -->
           <circle class="chart-tracer-halo" r="15" cx="110" cy="221">
-            <animateMotion path="M 0 0 L 460 -21 L 510 -12 L 790 -128" begin="indefinite" dur="4.2s" fill="freeze" calcMode="paced"/>
+            
           </circle>
           <circle class="chart-tracer" r="6" cx="110" cy="221">
-            <animateMotion path="M 0 0 L 460 -21 L 510 -12 L 790 -128" begin="indefinite" dur="4.2s" fill="freeze" calcMode="paced"/>
+            
           </circle>
 
           <text class="chart-value" data-count="1.06" data-delay="350" x="110" y="195" text-anchor="middle">1.06M</text>
@@ -2575,39 +2575,136 @@
       }
 
       function revealChart() {
-        if (chart.classList.contains("is-visible")) return;
-        chart.classList.add("is-visible");
+        if (chart.classList.contains("timeline-controlled")) return;
+        chart.classList.add("timeline-controlled", "is-visible");
 
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reduceMotion) {
-          values.forEach(el => el.textContent = Number(el.dataset.count).toFixed(2) + "M");
-          summaryValues.forEach(el => el.textContent = Number(el.dataset.countup).toFixed(2) + "M");
-          return;
-        }
+        const paths = [
+          chart.querySelector(".segment-one"),
+          chart.querySelector(".segment-two"),
+          chart.querySelector(".chart-forecast")
+        ].filter(Boolean);
+        const lengths = paths.map(path => path.getTotalLength());
+        const total = lengths.reduce((sum, value) => sum + value, 0);
+        const points = Array.from(chart.querySelectorAll(".chart-point"));
+        const labels = Array.from(chart.querySelectorAll(".chart-value[data-count]"));
+        const years = Array.from(chart.querySelectorAll(".chart-year"));
+        const glow = chart.querySelector(".chart-glow");
+        const tracer = chart.querySelector(".chart-tracer");
+        const halo = chart.querySelector(".chart-tracer-halo");
+        const milestones = [
+          0,
+          lengths[0] || 0,
+          (lengths[0] || 0) + (lengths[1] || 0),
+          total
+        ];
 
-        // Start SVG tracers when supported. A tracer failure must never
-        // prevent the numeric counters below from running.
-        chart.querySelectorAll("animateMotion").forEach(motion => {
-          try {
-            if (typeof motion.beginElement === "function") motion.beginElement();
-          } catch (error) {
-            // Keep the chart counters working even if SVG motion is unsupported.
+        paths.forEach((path, i) => {
+          path.style.animation = "none";
+          path.style.strokeDasharray = lengths[i] + " " + lengths[i];
+          path.style.strokeDashoffset = String(lengths[i]);
+        });
+        [...points, ...labels, ...years, glow].forEach(el => {
+          if (el) {
+            el.style.transitionDelay = "0s";
+            el.style.opacity = "0";
+          }
+        });
+        [tracer, halo].forEach(el => {
+          if (el) {
+            el.style.opacity = "1";
+            el.querySelectorAll("animateMotion").forEach(animation => animation.remove());
           }
         });
 
-        // The blue tracer reaches the forecast endpoint after 0.25s + 4.2s.
-        // Trigger a restrained crimson wash only within this section.
-        const crisisSection = chart.closest(".crisis-section");
-        if (crisisSection) {
-          window.setTimeout(() => crisisSection.classList.add("impact-reached"), 4450);
+        const coords = points.map(point => ({
+          x: Number(point.getAttribute("cx")),
+          y: Number(point.getAttribute("cy"))
+        }));
+        const moveTracer = (x, y) => [tracer, halo].forEach(el => {
+          if (el) {
+            el.setAttribute("cx", x);
+            el.setAttribute("cy", y);
+          }
+        });
+
+        const showMilestone = index => {
+          if (points[index]) points[index].style.opacity = "1";
+          if (labels[index]) {
+            labels[index].textContent = Number(labels[index].dataset.count).toFixed(2) + "M";
+            labels[index].style.opacity = "1";
+          }
+          if (years[index]) years[index].style.opacity = "1";
+        };
+
+        if (reduceMotion || !total) {
+          paths.forEach(path => path.style.strokeDashoffset = "0");
+          for (let i = 0; i < 4; i++) showMilestone(i);
+          if (glow) glow.style.opacity = "1";
+          if (coords.length) moveTracer(coords[coords.length - 1].x, coords[coords.length - 1].y);
+          chart.querySelectorAll("[data-countup]").forEach(el => {
+            el.textContent = Number(el.dataset.countup).toFixed(2) + "M";
+          });
+          const section = chart.closest(".crisis-section");
+          if (section) section.classList.add("impact-reached");
+          return;
         }
 
-        values.forEach(el => countTo(el, Number(el.dataset.count), Number(el.dataset.delay)));
-        // Keep the summary counter in sync: both figures count up as soon
-        // as the chart enters view instead of sitting at their final values
-        // and then unexpectedly dropping to zero several seconds later.
-        summaryValues.forEach(el => {
-          countTo(el, Number(el.dataset.countup), 0);
+        // A single 4.2-second clock drives the line, tracer, data labels and endpoint glow.
+        const duration = 4200;
+        const started = performance.now();
+        let lastMilestone = -1;
+        showMilestone(0);
+        if (coords[0]) moveTracer(coords[0].x, coords[0].y);
+
+        const tick = now => {
+          const progress = Math.min(1, (now - started) / duration);
+          const distance = total * progress;
+          let left = distance;
+
+          paths.forEach((path, i) => {
+            const drawn = Math.max(0, Math.min(lengths[i], left));
+            path.style.strokeDashoffset = String(lengths[i] - drawn);
+            left -= lengths[i];
+          });
+
+          let pathIndex = 0;
+          let before = 0;
+          while (pathIndex < lengths.length - 1 && distance > before + lengths[pathIndex]) {
+            before += lengths[pathIndex++];
+          }
+          const point = paths[pathIndex].getPointAtLength(
+            Math.max(0, Math.min(lengths[pathIndex], distance - before))
+          );
+          moveTracer(point.x, point.y);
+
+          milestones.forEach((mark, i) => {
+            if (i > lastMilestone && distance >= mark) {
+              showMilestone(i);
+              lastMilestone = i;
+            }
+          });
+
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            moveTracer(coords[coords.length - 1].x, coords[coords.length - 1].y);
+            if (glow) glow.style.opacity = "1";
+            const section = chart.closest(".crisis-section");
+            if (section) section.classList.add("impact-reached");
+          }
+        };
+        requestAnimationFrame(tick);
+
+        chart.querySelectorAll("[data-countup]").forEach(el => {
+          const target = Number(el.dataset.countup);
+          const began = performance.now();
+          const countFrame = now => {
+            const p = Math.min(1, (now - began) / 950);
+            el.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(2) + "M";
+            if (p < 1) requestAnimationFrame(countFrame);
+          };
+          requestAnimationFrame(countFrame);
         });
       }
 
