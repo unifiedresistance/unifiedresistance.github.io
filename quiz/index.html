@@ -65,8 +65,8 @@
   </style></head>
 <body>
   <div class="page-video-bg" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata" tabindex="-1" poster="../relogo.png">
-      <source src="../16381903_3840_2160_60fps%20(1).mp4" type="video/mp4">
+    <video muted loop playsinline preload="none" tabindex="-1" poster="../relogo.png">
+      <source data-src="../16381903_3840_2160_60fps%20(1).mp4" type="video/mp4">
     </video>
   </div>
   <header class="topbar">
@@ -356,5 +356,49 @@
       document.getElementById("print-button").addEventListener("click",downloadCertificate);
       render();
     })();
-  </script></body>
+  </script><script>
+(() => {
+  const videos = Array.from(document.querySelectorAll("video"));
+  if (!videos.length) return;
+
+  const activate = video => {
+    if (video.classList.contains("book-video") && !video.classList.contains("is-active")) return;
+    let changed = false;
+    video.querySelectorAll("source[data-src]").forEach(source => {
+      source.src = source.dataset.src;
+      source.removeAttribute("data-src");
+      changed = true;
+    });
+    if (changed) video.load();
+    const playback = video.play();
+    if (playback && typeof playback.catch === "function") playback.catch(() => {});
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    videos.forEach(activate);
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const video = entry.target;
+      if (entry.isIntersecting) activate(video);
+      else video.pause();
+    });
+  }, { rootMargin: "180px 0px", threshold: 0.01 });
+
+  videos.forEach(video => {
+    observer.observe(video);
+    if (video.classList.contains("book-video") && "MutationObserver" in window) {
+      new MutationObserver(() => {
+        const rect = video.getBoundingClientRect();
+        const visible = rect.bottom > 0 && rect.top < window.innerHeight;
+        if (visible && video.classList.contains("is-active")) activate(video);
+        else if (!video.classList.contains("is-active")) video.pause();
+      }).observe(video, { attributes: true, attributeFilter: ["class"] });
+    }
+  });
+})();
+</script>
+</body>
 </html>
