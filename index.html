@@ -2677,6 +2677,7 @@
             Math.max(0, Math.min(lengths[pathIndex], distance - before))
           );
           moveTracer(point.x, point.y);
+          updateSummaryCounter(distance);
 
           milestones.forEach((mark, i) => {
             if (i > lastMilestone && distance >= mark) {
@@ -2696,16 +2697,23 @@
         };
         requestAnimationFrame(tick);
 
-        chart.querySelectorAll("[data-countup]").forEach(el => {
-          const target = Number(el.dataset.countup);
-          const began = performance.now();
-          const countFrame = now => {
-            const p = Math.min(1, (now - began) / 950);
-            el.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(2) + "M";
-            if (p < 1) requestAnimationFrame(countFrame);
-          };
-          requestAnimationFrame(countFrame);
-        });
+        // The summary is a single transition: hold the 2021 estimate at 1.14M,
+        // then count upward to 1.91M only while the tracer travels the 2021→2050 forecast.
+        const summaryCounters = chart.querySelectorAll("[data-countup]");
+        const baseline = 1.14;
+        const forecast = 1.91;
+        if (summaryCounters[0]) summaryCounters[0].textContent = baseline.toFixed(2) + "M";
+        if (summaryCounters[1]) summaryCounters[1].textContent = baseline.toFixed(2) + "M";
+
+        const forecastStart = milestones[2];
+        const forecastLength = Math.max(1, total - forecastStart);
+        const updateSummaryCounter = distance => {
+          if (!summaryCounters[1]) return;
+          const p = Math.max(0, Math.min(1, (distance - forecastStart) / forecastLength));
+          const eased = 1 - Math.pow(1 - p, 3);
+          summaryCounters[1].textContent = (baseline + (forecast - baseline) * eased).toFixed(2) + "M";
+        };
+        updateSummaryCounter(0);
       }
 
       if ("IntersectionObserver" in window) {
