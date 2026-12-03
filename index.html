@@ -1914,7 +1914,7 @@
 
         <div class="chart-bottom">
           <div class="chart-stat">
-            <strong><span data-countup="1.14">1.14M</span> <span>→</span> <span data-countup="1.91">1.91M</span></strong>
+            <strong><span class="chart-summary-counter" aria-live="off">1.06M</span></strong>
             <small>Annual deaths · 2021 estimate to 2050 forecast</small>
           </div>
           <div class="chart-note">
@@ -2697,21 +2697,20 @@
         };
         requestAnimationFrame(tick);
 
-        // The summary is a single transition: hold the 2021 estimate at 1.14M,
-        // then count upward to 1.91M only while the tracer travels the 2021→2050 forecast.
-        const summaryCounters = chart.querySelectorAll("[data-countup]");
-        const baseline = 1.14;
-        const forecast = 1.91;
-        if (summaryCounters[0]) summaryCounters[0].textContent = baseline.toFixed(2) + "M";
-        if (summaryCounters[1]) summaryCounters[1].textContent = baseline.toFixed(2) + "M";
-
-        const forecastStart = milestones[2];
-        const forecastLength = Math.max(1, total - forecastStart);
+        // One summary counter follows the same four data milestones as the blue tracer.
+        const summaryCounter = chart.querySelector(".chart-summary-counter");
+        const milestoneValues = [1.06, 1.20, 1.14, 1.91];
         const updateSummaryCounter = distance => {
-          if (!summaryCounters[1]) return;
-          const p = Math.max(0, Math.min(1, (distance - forecastStart) / forecastLength));
-          const eased = 1 - Math.pow(1 - p, 3);
-          summaryCounters[1].textContent = (baseline + (forecast - baseline) * eased).toFixed(2) + "M";
+          if (!summaryCounter) return;
+          let segment = 0;
+          while (segment < milestones.length - 2 && distance > milestones[segment + 1]) segment++;
+          const startDistance = milestones[segment];
+          const endDistance = milestones[segment + 1];
+          const span = Math.max(1, endDistance - startDistance);
+          const progress = Math.max(0, Math.min(1, (distance - startDistance) / span));
+          const value = milestoneValues[segment] +
+            (milestoneValues[segment + 1] - milestoneValues[segment]) * progress;
+          summaryCounter.textContent = value.toFixed(2) + "M";
         };
         updateSummaryCounter(0);
       }
