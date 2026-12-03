@@ -29,30 +29,37 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          while IFS= read -r -d '' file; do
-            size=$(stat -c%s "$file")
-            # Leave tiny placeholder files untouched.
+          mapfile -d '' -t files < <(find . -type f -iname '*.mp4' -not -path './.git/*' -not -name '*.optimized.mp4' -print0)
+
+          for file in "${files[@]}"; do
+            size=$(stat -c%s -- "$file")
             if [ "$size" -lt 1000000 ]; then
               echo "Skipping small file: $file ($size bytes)"
               continue
             fi
 
             tmp="${file%.mp4}.optimized.mp4"
+            rm -f -- "$tmp"
             echo "Optimizing: $file ($size bytes)"
-            ffmpeg -hide_banner -loglevel error -y -i "$file" \
-              -vf "scale='min(1280,iw)':'min(720,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2,fps=30" \
-              -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p \
-              -an -movflags +faststart "$tmp"
 
-            new_size=$(stat -c%s "$tmp")
+            if ! ffmpeg -hide_banner -loglevel error -y -i "$file" \
+              -vf "scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,fps=30" \
+              -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p \
+              -an -movflags +faststart "$tmp"; then
+              echo "::warning::Could not optimize $file; keeping original."
+              rm -f -- "$tmp"
+              continue
+            fi
+
+            new_size=$(stat -c%s -- "$tmp")
             if [ "$new_size" -lt "$size" ]; then
-              mv "$tmp" "$file"
+              mv -- "$tmp" "$file"
               echo "Replaced $file: $size -> $new_size bytes"
             else
-              rm "$tmp"
+              rm -f -- "$tmp"
               echo "Kept original (already smaller): $file"
             fi
-          done < <(find . -type f -iname '*.mp4' -not -path './.git/*' -print0)
+          done
 
       - name: Commit optimized videos
         run: |
