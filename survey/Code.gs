@@ -5,7 +5,7 @@
  * The spreadsheet ID is stored in Script Properties, not in this public repository.
  */
 const RESPONSE_SHEET_NAME="Responses";
-const RESPONSE_HEADERS=["Submitted at","Participant agreement","Age group","Participant category","Country","Prior AMR awareness","Antibiotic-use habits","Who should decide about antibiotics","Antibiotics and viral infections","What to do when feeling better","Perceived seriousness of AMR","Self-reported survey benefit"];
+const RESPONSE_HEADERS=["Submitted at","Participant agreement","Age group","Participant category","Country","Prior AMR awareness","Antibiotic-use habits","Who should decide about antibiotics","Antibiotics and viral infections","What to do when feeling better","Perceived seriousness of AMR","Self-reported survey benefit","Survey opened at","Participant submitted at","Time spent (seconds)"];
 
 function setupSurvey(){
   const props=PropertiesService.getScriptProperties();
@@ -14,9 +14,18 @@ function setupSurvey(){
   else{book=SpreadsheetApp.create("Unified ReSISTANCE — Anonymous AMR Survey Responses");id=book.getId();props.setProperty("SPREADSHEET_ID",id)}
   let sheet=book.getSheetByName(RESPONSE_SHEET_NAME);
   if(!sheet) sheet=book.insertSheet(RESPONSE_SHEET_NAME);
-  if(sheet.getLastRow()===0){sheet.appendRow(RESPONSE_HEADERS);sheet.setFrozenRows(1);sheet.getRange(1,1,1,RESPONSE_HEADERS.length).setFontWeight("bold")}
+  if(sheet.getLastRow()===0){sheet.appendRow(RESPONSE_HEADERS);sheet.setFrozenRows(1)}
+  ensureResponseHeaders_(sheet);
   Logger.log("Response spreadsheet: "+book.getUrl());
   return book.getUrl();
+}
+
+function ensureResponseHeaders_(sheet){
+  const lastCol=Math.max(sheet.getLastColumn(),1);
+  const existing=sheet.getRange(1,1,1,lastCol).getValues()[0].map(v=>String(v||"").trim());
+  RESPONSE_HEADERS.forEach(header=>{if(existing.indexOf(header)<0){const next=sheet.getLastColumn()+1;sheet.getRange(1,next).setValue(header);existing.push(header)}});
+  sheet.getRange(1,1,1,sheet.getLastColumn()).setFontWeight("bold");
+  sheet.setFrozenRows(1);
 }
 
 function doGet(e){
@@ -37,6 +46,12 @@ function getResponseSheet_(){
 }
 function getSubmissionCount(){return Math.max(0,getResponseSheet_().getLastRow()-1)}
 
+function validTimingIso_(value){
+  if(typeof value!=="string"||!value) return "";
+  const date=new Date(value);
+  return Number.isNaN(date.getTime())?"":date;
+}
+
 function submitResponse(data){
   if(!data||data.agreement!==true) throw new Error("Please confirm the participation statement.");
   const lists={
@@ -55,7 +70,13 @@ function submitResponse(data){
   const lock=LockService.getScriptLock();lock.waitLock(15000);
   try{
     const sheet=getResponseSheet_();
-    sheet.appendRow([new Date(),"Agreed",data.ageGroup,data.category,country,data.awareness,data.habits,data.decision,data.virus,data.finish,data.severity,data.benefit]);
+    ensureResponseHeaders_(sheet);
+    // Timing metadata is optional: missing or malformed values never reject a valid survey response.
+    const openedAt=validTimingIso_(data.surveyOpenedAt);
+    const participantSubmittedAt=validTimingIso_(data.surveySubmittedAt);
+    const rawDuration=Number(data.timeSpentSeconds);
+    const durationSeconds=Number.isFinite(rawDuration)&&rawDuration>=0?Math.min(86400,Math.round(rawDuration)):"";
+    sheet.appendRow([new Date(),"Agreed",data.ageGroup,data.category,country,data.awareness,data.habits,data.decision,data.virus,data.finish,data.severity,data.benefit,openedAt,participantSubmittedAt,durationSeconds]);
     return {success:true,count:Math.max(0,sheet.getLastRow()-1)};
   }finally{lock.releaseLock()}
 }
