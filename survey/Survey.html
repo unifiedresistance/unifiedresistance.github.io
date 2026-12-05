@@ -85,7 +85,7 @@ document.getElementById("download-certificate").addEventListener("click",functio
  const blob=new Blob([join(parts)],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="unified-resistance-certificate-of-contribution.pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
  }
  const logo=new Image();
- logo.onload=()=>{ctx.drawImage(logo,W-418,2048,56,56);exportCertificatePdf()};
+ logo.onload=()=>{ctx.drawImage(logo,W-432,2020,84,84);exportCertificatePdf()};
  logo.onerror=exportCertificatePdf;
  logo.crossOrigin="anonymous";
  logo.src="https://unifiedresistance.github.io/Gemini_Generated_Image_8zy1bz8zy1bz8zy1%20(1).png";
