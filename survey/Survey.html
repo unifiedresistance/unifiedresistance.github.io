@@ -35,7 +35,7 @@ body:before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(16
 <label class="choice"><input type="radio" name="benefit" value="Yes, significantly." required><span>Yes, significantly.</span></label><label class="choice"><input type="radio" name="benefit" value="Yes, somewhat."><span>Yes, somewhat.</span></label><label class="choice"><input type="radio" name="benefit" value="No, my understanding remains the same."><span>No, my understanding remains the same.</span></label><label class="choice"><input type="radio" name="benefit" value="I'm still unsure about AMR."><span>I'm still unsure about AMR.</span></label></fieldset>
 <button class="submit" id="submit-button" type="submit">Submit my response →</button><div class="error" id="error-message" role="alert"></div><p class="tiny">Please submit one response per participant. Shared devices are permitted. Each completed submission is counted separately.</p>
 </form>
-<section class="success" id="success-screen" aria-live="polite"><div class="eyebrow">Response recorded</div><h2>Thank you for contributing.</h2><p>Your response has been successfully submitted. It will contribute to the combined awareness findings published by Unified ReSISTANCE.</p><div class="count" id="final-count">—</div><p>Total completed submissions</p><p><a href="https://unifiedresistance.github.io/research/" style="color:#8fb0ff">Return to the research page →</a></p></section>
+<section class="success" id="success-screen" aria-live="polite"><div class="eyebrow">Response recorded</div><h2>Thank you for contributing.</h2><p>Your response has been successfully submitted. It will contribute to the combined awareness findings published by Unified ReSISTANCE.</p><div class="count" id="final-count">—</div><p>Total completed submissions</p><div class="certificate-box" style="margin:30px auto 20px;max-width:520px;padding:24px;border:1px solid #ffffff35;border-radius:12px;text-align:left"><h3 style="margin:0 0 10px;color:#f4f4f4">Your Certificate of Contribution</h3><p style="margin:0 0 18px;color:#aaa;font-size:14px">Enter the name you want printed on your certificate. This name is used only in your browser and is not sent to the survey spreadsheet.</p><label for="certificate-name" style="display:block;margin-bottom:8px;color:#ddd;font-size:13px">Name for your certificate</label><input id="certificate-name" maxlength="70" autocomplete="name" placeholder="Enter your name" style="width:100%;padding:14px;border:1px solid #555;border-radius:6px;background:#171717;color:#fff;font:inherit"><button type="button" id="download-certificate" class="submit" style="margin-top:14px;width:100%">Download my certificate ↓</button><p id="certificate-error" role="alert" style="display:none;color:#ff8585;font-size:13px;margin-top:10px"></p></div><p><a href="https://unifiedresistance.github.io/research/" style="color:#8fb0ff">Return to the research page →</a></p></section>
 </main><footer>Unified ReSISTANCE · An independent educational initiative. Not affiliated with the United Nations or WHO.</footer>
 <script>
 const form=document.getElementById("survey-form"),submitButton=document.getElementById("submit-button"),errorBox=document.getElementById("error-message");
@@ -49,4 +49,39 @@ submitButton.disabled=true;submitButton.textContent="Submitting response…";
 google.script.run.withSuccessHandler(function(result){if(!result||result.success!==true){showError("The response could not be confirmed. Please try again.");return}form.style.display="none";document.getElementById("success-screen").classList.add("show");document.getElementById("final-count").textContent=Number(result.count).toLocaleString("en-IN");window.scrollTo({top:0,behavior:"smooth"})}).withFailureHandler(function(error){showError(error&&error.message?error.message:"Submission failed. Please check your connection and try again.")}).submitResponse(payload);
 });
 function showError(message){errorBox.textContent=message;errorBox.style.display="block";submitButton.disabled=false;submitButton.textContent="Try submitting again →"}
+document.getElementById("download-certificate").addEventListener("click",function(){
+ const input=document.getElementById("certificate-name"),error=document.getElementById("certificate-error"),name=input.value.trim();
+ if(!name){error.textContent="Please enter your name.";error.style.display="block";input.focus();return}
+ error.style.display="none";
+ const canvas=document.createElement("canvas");canvas.width=3508;canvas.height=2480;
+ const ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
+ ctx.fillStyle="#f4f2ec";ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle="#101010";ctx.lineWidth=12;ctx.strokeRect(82,82,W-164,H-164);
+ ctx.strokeStyle="#246bfd";ctx.lineWidth=4;ctx.strokeRect(112,112,W-224,H-224);
+ ctx.fillStyle="#080808";ctx.fillRect(W/2-690,170,1380,300);
+ ctx.textAlign="center";ctx.fillStyle="#f4f4f4";ctx.font="700 94px Arial";ctx.fillText("Unified ReSISTANCE",W/2,355);
+ ctx.fillStyle="#246bfd";ctx.fillRect(W/2-150,540,300,7);
+ ctx.fillStyle="#101010";ctx.font="700 126px Arial";ctx.fillText("CERTIFICATE OF CONTRIBUTION",W/2,790);
+ ctx.fillStyle="#e63946";ctx.font="italic 600 72px Georgia";ctx.fillText("SCIENCE · AWARENESS · ACTION",W/2,920);
+ ctx.fillStyle="#555";ctx.font="500 38px Arial";ctx.fillText("THIS CERTIFICATE IS PRESENTED TO",W/2,1170);
+ let size=118;ctx.font="600 "+size+"px Georgia";while(ctx.measureText(name).width>W-650&&size>58){size-=4;ctx.font="600 "+size+"px Georgia"}
+ ctx.fillStyle="#101010";ctx.fillText(name,W/2,1400);
+ ctx.strokeStyle="#777";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(720,1460);ctx.lineTo(W-720,1460);ctx.stroke();
+ ctx.fillStyle="#444";ctx.font="400 38px Arial";
+ ctx.fillText("In recognition of completing the Unified ReSISTANCE AMR Awareness Check Survey",W/2,1640);
+ ctx.fillText("and contributing a survey response to public awareness research on antimicrobial resistance.",W/2,1705);
+ ctx.fillStyle="#246bfd";ctx.font="600 38px Arial";ctx.fillText("A contribution to public understanding of AMR",W/2,1880);
+ ctx.strokeStyle="#c7c4bc";ctx.beginPath();ctx.moveTo(360,2040);ctx.lineTo(W-360,2040);ctx.stroke();
+ const issued=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
+ ctx.textAlign="left";ctx.fillStyle="#101010";ctx.font="600 34px Arial";ctx.fillText(issued,430,2160);
+ ctx.textAlign="right";ctx.fillText("UNIFIED ReSISTANCE",W-390,2160);
+ ctx.textAlign="center";ctx.fillStyle="#777";ctx.font="400 23px Arial";ctx.fillText("Participation recognition · Not a professional qualification or formal accreditation",W/2,2310);
+ const data=canvas.toDataURL("image/jpeg",.94),binary=atob(data.split(",")[1]),jpg=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)jpg[i]=binary.charCodeAt(i);
+ const enc=v=>new TextEncoder().encode(v),join=parts=>{const n=parts.reduce((a,p)=>a+p.length,0),o=new Uint8Array(n);let k=0;for(const p of parts){o.set(p,k);k+=p.length}return o};
+ const stream=enc("q\\n841.89 0 0 595.28 0 0 cm\\n/Im0 Do\\nQ\\n");
+ const objects=[enc("1 0 obj\\n<< /Type /Catalog /Pages 2 0 R >>\\nendobj\\n"),enc("2 0 obj\\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\\nendobj\\n"),enc("3 0 obj\\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\\nendobj\\n"),join([enc("4 0 obj\\n<< /Type /XObject /Subtype /Image /Width "+W+" /Height "+H+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpg.length+" >>\\nstream\\n"),jpg,enc("\\nendstream\\nendobj\\n")]),join([enc("5 0 obj\\n<< /Length "+stream.length+" >>\\nstream\\n"),stream,enc("endstream\\nendobj\\n")])];
+ const parts=[enc("%PDF-1.4\\n")],offsets=[0];let length=parts[0].length;for(const obj of objects){offsets.push(length);parts.push(obj);length+=obj.length}let xref="xref\\n0 6\\n0000000000 65535 f \\n";for(let i=1;i<offsets.length;i++)xref+=String(offsets[i]).padStart(10,"0")+" 00000 n \\n";xref+="trailer\\n<< /Size 6 /Root 1 0 R >>\\nstartxref\\n"+length+"\\n%%EOF";parts.push(enc(xref));
+ const blob=new Blob([join(parts)],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="unified-resistance-certificate-of-contribution.pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+
 </script></body></html>
