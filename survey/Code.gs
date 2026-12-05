@@ -5,7 +5,7 @@
  * The spreadsheet ID is stored in Script Properties, not in this public repository.
  */
 const RESPONSE_SHEET_NAME="Responses";
-const RESPONSE_HEADERS=["Submitted at","Participant agreement","Age group","Participant category","Country","Prior AMR awareness","Antibiotic-use habits","Who should decide about antibiotics","Antibiotics and viral infections","What to do when feeling better","Perceived seriousness of AMR","Self-reported survey benefit","Survey opened at","Participant submitted at","Time spent (seconds)"];
+const RESPONSE_HEADERS=["Submitted at","Participant agreement","Age group","Participant category","Country","Prior AMR awareness","Antibiotic-use habits","Who should decide about antibiotics","Antibiotics and viral infections","What to do when feeling better","Perceived seriousness of AMR","Self-reported survey benefit","Food-AMR awareness","Household food-safety habits","Food-AMR behaviour-change pledge","Survey opened at","Participant submitted at","Time spent (seconds)"];
 
 function setupSurvey(){
   const props=PropertiesService.getScriptProperties();
@@ -63,7 +63,10 @@ function submitResponse(data){
     virus:["Yes, antibiotics treat both bacterial and viral infections.","No, antibiotics work against bacteria, not viruses.","Yes, but only when the infection is severe.","I'm not sure."],
     finish:["Stop taking the antibiotics immediately.","Follow the prescribed instructions and contact the healthcare professional if I have concerns.","Save the remaining antibiotics for another illness.","Give the remaining antibiotics to someone else."],
     severity:["Very serious","Somewhat serious","Not very serious","Not serious at all","I don't know enough to judge"],
-    benefit:["Yes, significantly.","Yes, somewhat.","No, my understanding remains the same.","I'm still unsure about AMR."]
+    benefit:["Yes, significantly.","Yes, somewhat.","No, my understanding remains the same.","I'm still unsure about AMR."],
+    foodAwareness:["Yes","No","Not Sure"],
+    kitchenHabit:["Always","Sometimes","Never","Vegetarian/Not Applicable"],
+    foodPledge:["Yes, definitely","Maybe","No"]
   };
   Object.keys(lists).forEach(k=>{const v=String(data[k]||"");if(lists[k].indexOf(v)<0)throw new Error("Please check your answer for "+k+".")});
   const country=String(data.country||"").trim().slice(0,80);
@@ -76,7 +79,7 @@ function submitResponse(data){
     const participantSubmittedAt=validTimingIso_(data.surveySubmittedAt);
     const rawDuration=Number(data.timeSpentSeconds);
     const durationSeconds=Number.isFinite(rawDuration)&&rawDuration>=0?Math.min(86400,Math.round(rawDuration)):"";
-    sheet.appendRow([new Date(),"Agreed",data.ageGroup,data.category,country,data.awareness,data.habits,data.decision,data.virus,data.finish,data.severity,data.benefit,openedAt,participantSubmittedAt,durationSeconds]);
+    sheet.appendRow([new Date(),"Agreed",data.ageGroup,data.category,country,data.awareness,data.habits,data.decision,data.virus,data.finish,data.severity,data.benefit,data.foodAwareness,data.kitchenHabit,data.foodPledge,openedAt,participantSubmittedAt,durationSeconds]);
     return {success:true,count:Math.max(0,sheet.getLastRow()-1)};
   }finally{lock.releaseLock()}
 }
