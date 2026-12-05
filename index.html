@@ -1940,6 +1940,119 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* Food systems and AMR: three connected stages from selection to prevention. */
+    .food-amr-section {
+      min-height: auto;
+      padding: 120px 8%;
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(36,107,253,.12), transparent 38%),
+        linear-gradient(180deg, #111318 0%, #101010 100%);
+      border-top: 1px solid #ffffff12;
+    }
+    .food-amr-inner { width: 100%; max-width: 1240px; margin: 0 auto; }
+    .food-amr-section .section-label { color: #8fb0ff; }
+    .food-amr-section h2 {
+      max-width: 950px;
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -3px;
+    }
+    .food-amr-section h2 em {
+      color: #E63946;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+    }
+    .food-amr-intro {
+      max-width: 820px;
+      margin-top: 24px;
+      color: #b8bdc8;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+    .food-amr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 48px;
+      align-items: stretch;
+    }
+    .food-amr-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 30px 26px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-top: 2px solid #246bfd;
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+      box-shadow: 0 20px 55px rgba(0,0,0,.16);
+    }
+    .food-amr-card:nth-child(2) { border-top-color: #E63946; }
+    .food-amr-card:nth-child(3) { border-top-color: #8fb0ff; }
+    .food-amr-card .card-index {
+      color: #8fb0ff;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+    .food-amr-card:nth-child(2) .card-index { color: #ff7780; }
+    .food-amr-card:nth-child(3) .card-index { color: #b7caff; }
+    .food-amr-card h3 {
+      margin-top: 22px;
+      color: #f4f4f4;
+      font-size: 16px;
+      line-height: 1.4;
+      letter-spacing: 1.2px;
+    }
+    .food-amr-card p {
+      margin-top: 16px;
+      color: #aeb2bc;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .food-amr-card ul {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .food-amr-card li {
+      position: relative;
+      padding-left: 19px;
+      color: #c4c8d0;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .food-amr-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 6px;
+      background: #8fb0ff;
+      border-radius: 50%;
+    }
+    .food-amr-note {
+      max-width: 900px;
+      margin-top: 24px;
+      color: #777f8e;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+    @media (max-width: 900px) {
+      .food-amr-grid { grid-template-columns: 1fr; }
+      .food-amr-card { padding: 26px 24px; }
+    }
+    @media (max-width: 600px) {
+      .food-amr-section { padding: 82px 6%; }
+      .food-amr-section h2 { letter-spacing: -1.5px; }
+      .food-amr-intro { font-size: 14px; }
+      .food-amr-grid { margin-top: 32px; gap: 14px; }
+    }
+
   </style></head>
 
 <body>
@@ -2284,12 +2397,55 @@
 
 
 
+    <section class="section food-amr-section" id="food-systems-amr" aria-labelledby="food-amr-heading">
+      <div class="food-amr-inner">
+        <div class="section-label">05 — Food systems &amp; AMR</div>
+        <h2 id="food-amr-heading">From Farm to Plate: <em>Resistance on Your Dinner Table.</em></h2>
+        <p class="food-amr-intro">
+          Routine antibiotic use in poultry, livestock and aquaculture can create selection pressure that favours bacteria with resistance traits. Resistant bacteria—including <em>Salmonella</em>, <em>Campylobacter</em> and <em>E. coli</em>—can move through food systems and reach human kitchens through contaminated food and unsafe handling.
+        </p>
+
+        <div class="food-amr-grid">
+          <article class="food-amr-card">
+            <span class="card-index">01 /</span>
+            <h3>AGRICULTURAL SELECTION</h3>
+            <p>
+              When antibiotics are used routinely or at low doses in food-producing animals, susceptible bacteria are suppressed while bacteria carrying resistance traits are more likely to survive and multiply. This is natural selection—not bacteria deliberately adapting because they “need” to.
+            </p>
+          </article>
+
+          <article class="food-amr-card">
+            <span class="card-index">02 /</span>
+            <h3>KITCHEN TRANSMISSION</h3>
+            <p>
+              Resistant bacteria can reach kitchens on contaminated raw meat and other foods, including eggs. They can spread to hands, utensils and ready-to-eat food through shared cutting boards or surfaces. Undercooked meat and eggs can also expose people to harmful bacteria.
+            </p>
+          </article>
+
+          <article class="food-amr-card">
+            <span class="card-index">03 /</span>
+            <h3>ACTIONABLE PREVENTION</h3>
+            <p>Four practical habits can reduce foodborne infection risks and support more responsible food choices:</p>
+            <ul>
+              <li>Choose responsibly raised poultry and dairy; look for credible antibiotic-free or responsible-use claims.</li>
+              <li>Use separate cutting boards and utensils for raw meat and ready-to-eat foods.</li>
+              <li>Cook meat and eggs thoroughly.</li>
+              <li>Wash hands and clean food-contact surfaces immediately after handling raw foods.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="food-amr-note">
+          Food safety reduces exposure to harmful bacteria; it does not replace responsible antibiotic use in human and animal health. An “antibiotic-free” label is not a guarantee that food is free of resistant bacteria.
+        </p>
+      </div>
+    </section>
+
     <section class="section" id="research-cta" style="min-height:58vh;position:relative;overflow:hidden;background:#101010;border-top:1px solid #ffffff12;">
       <video class="research-cta-background" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.48;pointer-events:none;">
         <source src="/2530656-hd_1920_1080_30fps.mp4" type="video/mp4">
       </video>
       <div style="position:relative;z-index:1;">
-      <div class="section-label" style="display:inline-block;color:#fff;background:#246bfd;padding:9px 13px;margin-bottom:25px;">05 — Contribute to research</div>
+      <div class="section-label" style="display:inline-block;color:#fff;background:#246bfd;padding:9px 13px;margin-bottom:25px;">06 — Contribute to research</div>
       <h2>Your Voice. Our Shared <span class="fight-word">Fight.</span></h2>
       <p style="color:#fff;">
         How much does the public know about antimicrobial resistance?
@@ -2308,7 +2464,7 @@
       </video>
       <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(7,9,13,.68),rgba(8,10,15,.46) 55%,rgba(5,7,11,.62));pointer-events:none;"></div>
       <div style="position:relative;z-index:1;">
-      <div class="section-label">06 — Take the next step</div>
+      <div class="section-label">07 — Take the next step</div>
       <h2>LET’S UNDERSTAND, BECOME AWARE AND <span style="font-family:'Cormorant Garamond',serif;font-style:italic;color:#e63946;">RESIST.</span></h2>
       <p style="color:#fff;">Antimicrobial resistance is a shared challenge. Understanding how it develops, how it spreads and why responsible antibiotic use matters is a starting point for meaningful change.</p>
       <a href="/quiz/" style="display:inline-flex;align-items:center;gap:18px;margin-top:38px;padding:17px 23px;background:#246bfd;color:#fff;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;width:fit-content;">TEST WHAT YOU KNOW <span aria-hidden="true">→</span></a>
@@ -2319,7 +2475,7 @@
       <video class="sdg-background-video" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
         <source src="earthnight.mp4" type="video/mp4">
       </video>
-      <div class="section-label">07 — Global alignment</div>
+      <div class="section-label">08 — Global alignment</div>
       <h2 id="sdg-heading">A GLOBAL GOAL. A SHARED <span style="font-family:'Cormorant Garamond',serif;font-style:italic;color:#E63946;">RESPONSIBILITY.</span></h2>
       <p class="sdg-intro">
         Antimicrobial resistance is connected to health, water and sanitation,
