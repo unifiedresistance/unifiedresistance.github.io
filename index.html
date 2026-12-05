@@ -10,7 +10,7 @@
   <meta name="description" content="An independent youth-led science communication initiative dedicated to improving understanding of antimicrobial resistance.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -386,6 +386,139 @@
       color: #555;
     }
 
+    /* Founder note: warm, lightly crumpled paper against the site's dark chapters. */
+    .founder-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 78vh;
+      padding: 120px 12%;
+      color: #171614;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(255,255,255,.78), transparent 34%),
+        radial-gradient(ellipse at 88% 76%, rgba(117,97,67,.13), transparent 38%),
+        linear-gradient(132deg, #eee8dc 0%, #e4dccd 48%, #f0eadf 100%);
+    }
+
+    .founder-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .42;
+      background:
+        linear-gradient(18deg, transparent 0 27%, rgba(91,77,57,.10) 27.15%, rgba(255,255,255,.34) 27.6%, transparent 28.2%),
+        linear-gradient(146deg, transparent 0 43%, rgba(91,77,57,.09) 43.2%, rgba(255,255,255,.38) 43.65%, transparent 44.2%),
+        linear-gradient(72deg, transparent 0 69%, rgba(91,77,57,.08) 69.2%, rgba(255,255,255,.30) 69.65%, transparent 70.2%),
+        radial-gradient(ellipse at 24% 72%, rgba(93,78,57,.13), transparent 28%),
+        radial-gradient(ellipse at 76% 24%, rgba(255,255,255,.48), transparent 30%);
+      mix-blend-mode: multiply;
+    }
+
+    .founder-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .16;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    .founder-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 64px);
+      border: 1px solid rgba(63,53,39,.22);
+      box-shadow: 0 24px 70px rgba(39,31,20,.13), inset 0 0 35px rgba(255,255,255,.22);
+      background: rgba(248,244,235,.40);
+    }
+
+    .founder-section .section-label {
+      color: #a62d37;
+      margin-bottom: 22px;
+    }
+
+    .founder-section h2 {
+      max-width: 780px;
+      color: #171614;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: .98;
+      letter-spacing: -1.8px;
+    }
+
+    .founder-copy {
+      max-width: 760px;
+      margin-top: 28px;
+      color: #38352f;
+      font-size: clamp(15px, 1.5vw, 17px);
+      line-height: 1.85;
+    }
+
+    .founder-copy p + p { margin-top: 15px; }
+
+    .founder-philosophy {
+      margin-top: 34px;
+      color: #a62d37;
+      font-size: clamp(18px, 2.5vw, 27px);
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+    }
+
+    .founder-slogan {
+      margin-top: 8px;
+      color: #514b41;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(22px, 3vw, 32px);
+      font-style: italic;
+    }
+
+    .founder-signoff {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(63,53,39,.24);
+    }
+
+    .founder-signature {
+      color: #171614;
+      font-family: "Caveat", cursive;
+      font-size: clamp(38px, 5vw, 56px);
+      line-height: 1;
+      transform: rotate(-3deg);
+    }
+
+    .founder-name {
+      margin-top: 12px;
+      color: #28251f;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .founder-role {
+      margin-top: 5px;
+      color: #766f63;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      .founder-section { min-height: auto; padding: 78px 6%; }
+      .founder-inner { padding: 26px 22px; }
+      .founder-section h2 { letter-spacing: -1px; }
+      .founder-copy { font-size: 14px; }
+    }
 
     .crisis-section {
       position: relative;
@@ -1814,6 +1947,7 @@
     </div>
     <div class="nav-links" aria-label="Main navigation">
       <a href="#about">About the initiative</a>
+      <a href="#founder">Founder</a>
       <a class="research-link" href="research/index.html">Research ↗</a>
     </div>
   </nav>
@@ -2144,6 +2278,25 @@
         education—independently aligned with global health goals without formal
         UN or WHO affiliation.
       </p>
+    </section>
+
+    <section class="founder-section" id="founder" aria-labelledby="founder-heading">
+      <div class="founder-inner">
+        <div class="section-label">The founder</div>
+        <h2 id="founder-heading">A question that became an initiative.</h2>
+        <div class="founder-copy">
+          <p>My interest in medicine and science led me to explore antimicrobial resistance (AMR). What struck me was how a global health challenge could remain unfamiliar to so many people.</p>
+          <p>I began asking myself: if AMR can affect everyone, shouldn't understanding it reach everyone too?</p>
+          <p>That question inspired me to create Unified ReSISTANCE — an initiative to make scientific knowledge more accessible and encourage awareness, particularly among young people.</p>
+        </div>
+        <div class="founder-philosophy">ReTHINK. ReINVEST. ReSIST.</div>
+        <div class="founder-slogan">Resist the Resistance.</div>
+        <div class="founder-signoff">
+          <div class="founder-signature" aria-label="Syed Mohammed Ali signature">Syed Mohammed Ali</div>
+          <div class="founder-name">Syed Mohammed Ali</div>
+          <div class="founder-role">Founder · Unified ReSISTANCE</div>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="research-cta" style="min-height:58vh;position:relative;overflow:hidden;background:#101010;border-top:1px solid #ffffff12;">
