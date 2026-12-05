@@ -79,7 +79,31 @@ function submitResponse(data){
     const participantSubmittedAt=validTimingIso_(data.surveySubmittedAt);
     const rawDuration=Number(data.timeSpentSeconds);
     const durationSeconds=Number.isFinite(rawDuration)&&rawDuration>=0?Math.min(86400,Math.round(rawDuration)):"";
-    sheet.appendRow([new Date(),"Agreed",data.ageGroup,data.category,country,data.awareness,data.habits,data.decision,data.virus,data.finish,data.severity,data.benefit,data.foodAwareness,data.kitchenHabit,data.foodPledge,openedAt,participantSubmittedAt,durationSeconds]);
+    // Write by header name so existing spreadsheets keep their original column order.
+    // Newly added columns may be appended after older columns by ensureResponseHeaders_.
+    const rowValues={
+      "Submitted at":new Date(),
+      "Participant agreement":"Agreed",
+      "Age group":data.ageGroup,
+      "Participant category":data.category,
+      "Country":country,
+      "Prior AMR awareness":data.awareness,
+      "Antibiotic-use habits":data.habits,
+      "Who should decide about antibiotics":data.decision,
+      "Antibiotics and viral infections":data.virus,
+      "What to do when feeling better":data.finish,
+      "Perceived seriousness of AMR":data.severity,
+      "Self-reported survey benefit":data.benefit,
+      "Food-AMR awareness":data.foodAwareness,
+      "Household food-safety habits":data.kitchenHabit,
+      "Food-AMR behaviour-change pledge":data.foodPledge,
+      "Survey opened at":openedAt,
+      "Participant submitted at":participantSubmittedAt,
+      "Time spent (seconds)":durationSeconds
+    };
+    const headers=sheet.getRange(1,1,1,sheet.getLastColumn()).getValues()[0].map(v=>String(v||"").trim());
+    const row=headers.map(header=>Object.prototype.hasOwnProperty.call(rowValues,header)?rowValues[header]:"");
+    sheet.appendRow(row);
     return {success:true,count:Math.max(0,sheet.getLastRow()-1)};
   }finally{lock.releaseLock()}
 }
